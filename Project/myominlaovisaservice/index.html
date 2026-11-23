@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>မျိုးမင်း လာအို-ဗီယင်ကျန်း ထိုင်းဗီဇာ ဝန်ဆောင်မှု — ဝဘ်ဆိုဒ် ဒီဇိုင်း ၃ မျိုး</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Myanmar & Padauk for crisp Burmese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700;800&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Crisp Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Myanmar"', 'Padauk', 'sans-serif'],
+                        display: ['"Noto Sans Myanmar"', 'Padauk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+            line-height: 1.8;
+        }
+        h1, h2, h3, h4, p, span, button, a, label, input, select, td, th, li {
+            line-height: 1.78;
+        }
+        /* Smooth fade-in animation when switching layouts */
+        .layout-panel {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- =====================================================================
+         PERSISTENT TOP DESIGN SWITCHER BAR (မြန်မာဘာသာ ဒီဇိုင်းရွေးချယ်မှုဘား)
+         ===================================================================== -->
+    <div id="design-switcher-bar" class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md text-white border-b border-slate-800 shadow-xl">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col xl:flex-row items-center justify-between gap-2.5">
+            <!-- Showcase Label -->
+            <div class="flex items-center gap-2.5 w-full xl:w-auto justify-between xl:justify-start">
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs shadow shrink-0">
+                        ဒီဇိုင်း
+                    </span>
+                    <div>
+                        <span class="text-[11px] text-amber-400 font-semibold block">ဝဘ်ဆိုဒ် ဒီဇိုင်းနမူနာ ၃ မျိုး ရွေးချယ်ကြည့်ရှုရန်</span>
+                        <span class="text-xs sm:text-sm font-bold text-white">မျိုးမင်း လာအို-ဗီယင်ကျန်း ထိုင်းဗီဇာ ဝန်ဆောင်မှု</span>
+                    </div>
+                </div>
+                <span id="active-badge" class="xl:hidden text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-amber-400 border border-slate-700 shrink-0">
+                    ဒီဇိုင်း ၁ ပြသထားသည်
+                </span>
+            </div>
+
+            <!-- 3 Layout Switcher Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800 w-full xl:w-auto" role="tablist" aria-label="ဝဘ်ဆိုဒ် ဒီဇိုင်းရွေးချယ်ရန်">
+                <button onclick="switchLayout(1)" id="btn-opt-1" role="tab" aria-selected="true"
+                    class="switcher-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-slate-950 shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#0F294A] shrink-0"></span>
+                    <span>ဒီဇိုင်း ၁ - ယုံကြည်စိတ်ချရသော ဝန်ဆောင်မှု</span>
+                </button>
+                <button onclick="switchLayout(2)" id="btn-opt-2" role="tab" aria-selected="false"
+                    class="switcher-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/70">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#0D9488] shrink-0"></span>
+                    <span>ဒီဇိုင်း ၂ - ခရီးသွားနှင့် VIP ဝန်ဆောင်မှု</span>
+                </button>
+                <button onclick="switchLayout(3)" id="btn-opt-3" role="tab" aria-selected="false"
+                    class="switcher-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/70">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shrink-0"></span>
+                    <span>ဒီဇိုင်း ၃ - အမြန်လမ်းကြောင်းနှင့် မိုဘိုင်းလ်ဒီဇိုင်း</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOAST NOTIFICATION BANNER (မြန်မာဘာသာ အသိပေးစာ)
+         ===================================================================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] bg-slate-900 text-white border border-slate-700 rounded-2xl shadow-2xl p-4 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 flex items-start gap-3">
+        <div id="toast-icon" class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-circle-check text-lg"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+            <h4 id="toast-title" class="text-sm font-bold text-white">အချက်အလက် ပေးပို့ပြီးပါပြီ</h4>
+            <p id="toast-message" class="text-xs text-slate-300 mt-1">ကျွန်ုပ်တို့၏ ဗီဇာတာဝန်ခံမှ မကြာမီ ပြန်လည်ဆက်သွယ်ပေးပါမည်။</p>
+        </div>
+        <button onclick="hideToast()" class="text-slate-400 hover:text-white p-1" aria-label="ပိတ်ရန်">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+
+    <!-- =====================================================================
+         OPTION 1: MODERN TRUST & CORPORATE
+         Palette: Deep Navy Blue (#0F294A), Crisp White, Gold/Amber (#D97706)
+         ===================================================================== -->
+    <div id="layout-1" class="layout-panel bg-white text-slate-800">
+        <!-- Top Utility Bar -->
+        <div class="bg-[#091A30] text-slate-300 text-xs py-2 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-[#D97706]"></i> ထိုင်းနိုင်ငံ ↔ ဗီယင်ကျန်းမြို့ (လာအိုနိုင်ငံ) ထိုင်းသံရုံး ဗီဇာဝန်ဆောင်မှု</span>
+                    <span class="hidden md:flex items-center gap-1.5"><i class="fa-solid fa-clock text-[#D97706]"></i> အပတ်စဉ် VIP ခရီးစဉ်များ ထွက်ခွာလျက်ရှိသည်</span>
+                </div>
+                <div class="flex items-center gap-4 font-medium">
+                    <a href="#opt1-contact" class="hover:text-amber-400 transition"><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i>WhatsApp</a>
+                    <a href="#opt1-contact" class="hover:text-amber-400 transition"><i class="fa-brands fa-line text-green-400 mr-1"></i>LINE တရားဝင်</a>
+                    <a href="https://web.facebook.com/people/MyoMin-LAOS-Vientiane-Thailand-Visa-Service/61551117325390/" target="_blank" rel="noopener" class="hover:text-amber-400 transition"><i class="fa-brands fa-facebook text-blue-400 mr-1"></i>Facebook</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Option 1 Header -->
+        <header class="bg-white border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-[#0F294A] flex items-center justify-center text-white shadow-md border-b-2 border-[#D97706] shrink-0">
+                        <i class="fa-solid fa-passport text-xl text-amber-400"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-base sm:text-lg text-[#0F294A] block">မျိုးမင်း လာအို-ဗီယင်ကျန်း ထိုင်းဗီဇာ ဝန်ဆောင်မှု</span>
+                        <span class="text-xs font-medium text-slate-500">MyoMin LAOS Vientiane Thailand Visa Service</span>
+                    </div>
+                </div>
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#opt1-services" class="hover:text-[#0F294A] transition">ဗီဇာဝန်ဆောင်မှုများ</a>
+                    <a href="#opt1-process" class="hover:text-[#0F294A] transition">လုပ်ဆောင်မှုအဆင့် ၄ ဆင့်</a>
+                    <a href="#opt1-faq" class="hover:text-[#0F294A] transition">အမေးများသော မေးခွန်းများ</a>
+                    <a href="#opt1-contact" class="hover:text-[#0F294A] transition">ဆက်သွယ်ရန်</a>
+                </nav>
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <button onclick="showToast('Messenger သို့ ချိတ်ဆက်နေပါသည်', 'မျိုးမင်း လာအို-ဗီယင်ကျန်း ထိုင်းဗီဇာ Facebook Messenger သို့ ချိတ်ဆက်ပေးနေပါသည်...')"
+                        class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50 transition">
+                        <i class="fa-brands fa-facebook-messenger text-blue-600"></i> မက်ဆေ့ချ်ပို့ရန်
+                    </button>
+                    <a href="#opt1-quote-form" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F294A] text-white font-semibold text-xs sm:text-sm hover:bg-[#173b69] shadow-sm transition">
+                        စာရွက်စာတမ်း အခမဲ့စစ်ဆေးရန်
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Option 1 Hero Section -->
+        <section class="relative bg-[#0F294A] text-white overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#D97706 1px, transparent 1px); background-size: 28px 28px;"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left Value Proposition -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-400/30 text-amber-300 text-xs font-bold">
+                            <i class="fa-solid fa-shield-halved"></i> စိတ်ချယုံကြည်ရသော ဗီယင်ကျန်း ထိုင်းသံရုံး ဗီဇာဝန်ဆောင်မှု
+                        </div>
+                        <h1 class="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-white">
+                            လာအိုနိုင်ငံ ဗီယင်ကျန်းမြို့သို့ စိတ်အေးချမ်းသာစွာ သွားရောက်မည့် <span class="text-amber-400">ထိုင်းဗီဇာ ဝန်ဆောင်မှု</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-slate-200 max-w-2xl">
+                            ထိုင်းနိုင်ငံအတွင်း တရားဝင် နေထိုင်လိုသူများ၊ အလုပ်လုပ်ကိုင်သူများနှင့် ခရီးသွားများအတွက် သံရုံးရက်ချိန်းယူခြင်း၊ စာရွက်စာတမ်း စစ်ဆေးပြင်ဆင်ခြင်း၊ VIP ကားဖြင့် အသွားအပြန် ပို့ဆောင်ခြင်းနှင့် ဟိုတယ်တည်းခိုရေးတို့ကို အစအဆုံး တာဝန်ယူ ဆောင်ရွက်ပေးနေပါသည်။
+                        </p>
+
+                        <!-- Trust Badges -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-[#D97706]/20 text-amber-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs sm:text-sm font-bold text-white">၁၀၀% အောင်မြင်မှုနှုန်း</div>
+                                    <div class="text-[11px] text-slate-300">စာရွက်စာတမ်း ကြိုတင်စစ်ဆေးမှု</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-[#D97706]/20 text-amber-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-van-shuttle"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs sm:text-sm font-bold text-white">ဘန်ကောက်-ဗီယင်ကျန်း အသွားအပြန် VIP</div>
+                                    <div class="text-[11px] text-slate-300">အိမ်တိုင်ရာရောက် ကြို/ပို့</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-[#D97706]/20 text-amber-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs sm:text-sm font-bold text-white">သံရုံးရက်ချိန်း အာမခံ</div>
+                                    <div class="text-[11px] text-slate-300">အချိန်မီ တင်သွင်းနိုင်မှု</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Instant Visa Eligibility & Quote Calculator Form -->
+                    <div id="opt1-quote-form" class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 sm:p-7 shadow-2xl border-t-4 border-[#D97706]">
+                        <div class="mb-4">
+                            <span class="text-xs font-bold text-[#D97706]">ချက်ချင်း တွက်ချက်စစ်ဆေးရန်</span>
+                            <h2 class="font-display text-lg sm:text-xl font-bold text-[#0F294A] mt-0.5">ဗီဇာအမျိုးအစားနှင့် ခန့်မှန်းကုန်ကျစရိတ် တွက်ချက်စက်</h2>
+                            <p class="text-xs text-slate-500 mt-1">အောက်ပါအချက်အလက်များ ရွေးချယ်ပြီး ခန့်မှန်းကုန်ကျစရိတ်နှင့် လိုအပ်ချက်များကို ချက်ချင်းကြည့်ရှုပါ။</p>
+                        </div>
+
+                        <form onsubmit="handleFormSubmit(event, 'ကုန်ကျစရိတ်နှင့် စာရွက်စာတမ်း စစ်ဆေးမှု ပေးပို့ပြီးပါပြီ', 'ကျေးဇူးတင်ပါသည်။ ကျွန်ုပ်တို့၏ ဗီဇာတာဝန်ခံမှ WhatsApp / LINE မှတစ်ဆင့် အသေးစိတ် ပြန်လည်ဆက်သွယ်ပေးပါမည်။')" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ဗီဇာအမျိုးအစား ရွေးချယ်ပါ</label>
+                                <select id="opt1-visa-type" onchange="calculateOpt1Quote()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F294A]">
+                                    <option value="TR">အလည်အပတ်ဗီဇာ (Tourist Visa TR - ရက် ၆၀)</option>
+                                    <option value="NON_O">မိသားစု/အိမ်ထောင်သည်ဗီဇာ (Non-Immigrant O)</option>
+                                    <option value="NON_B">အလုပ်ဗီဇာ (Non-Immigrant B - Work)</option>
+                                    <option value="NON_ED">ကျောင်းသားဗီဇာ (Non-Immigrant ED)</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">ခရီးစဉ်ပုံစံ</label>
+                                    <select id="opt1-package-type" onchange="calculateOpt1Quote()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F294A]">
+                                        <option value="VIP">VIP ကား + ဟိုတယ် + သံရုံး (အစအဆုံး)</option>
+                                        <option value="EMBASSY_ONLY">ဗီယင်ကျန်း သံရုံးဝန်ဆောင်မှု သီးသန့်</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">ခရီးသွား လူဦးရေ</label>
+                                    <select id="opt1-pax-count" onchange="calculateOpt1Quote()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0F294A]">
+                                        <option value="1">၁ ဦး</option>
+                                        <option value="2">၂ ဦး</option>
+                                        <option value="3">၃ ဦး</option>
+                                        <option value="4">၄ ဦးနှင့်အထက် (အဖွဲ့လိုက်)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Live Estimated Cost Preview Box -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] font-semibold text-slate-500 block">ခန့်မှန်း ကုန်ကျစရိတ် (THB / ဘတ်)</span>
+                                    <span id="opt1-est-price" class="font-display text-lg sm:text-xl font-extrabold text-[#0F294A]">၁၁,၅၀၀ ဘတ် (THB)</span>
+                                </div>
+                                <span id="opt1-est-note" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">
+                                    သံရုံးကြေး + ဟိုတယ် အပါအဝင်
+                                </span>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">အမည်နှင့် WhatsApp / LINE / ဖုန်းနံပါတ်</label>
+                                <input type="text" required placeholder="ဥပမာ - ကိုကျော်ဇင် (+66 8X-XXX-XXXX)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0F294A]">
+                            </div>
+                            <button type="submit" class="w-full py-3 px-5 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-lg shadow-amber-600/20 transition flex items-center justify-center gap-2">
+                                <span>စာရွက်စာတမ်း စစ်ဆေးရန်နှင့် ဘွတ်ကင်တင်ရန်</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Option 1: Structured 3-Column Service Cards -->
+        <section id="opt1-services" class="py-16 sm:py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-extrabold text-[#D97706]">ကျွန်ုပ်တို့၏ အဓိက ဝန်ဆောင်မှုများ</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F294A] mt-1">ဗီယင်ကျန်း ထိုင်းဗီဇာ ဝန်ဆောင်မှု ပက်ကေ့ချ်များ</h2>
+                    <p class="text-sm text-slate-600 mt-2">မိမိ၏ ဗီဇာအမျိုးအစားနှင့် ခရီးစဉ်လိုအပ်ချက်ပေါ် မူတည်၍ အသင့်တော်ဆုံး ဝန်ဆောင်မှုကို ရွေးချယ်နိုင်ပါသည်။</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#0F294A] flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-plane-departure"></i>
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-[#0F294A]">အလည်အပတ်ဗီဇာ (Tourist Visa TR)</h3>
+                            <p class="text-xs font-semibold text-amber-600 mt-1">ရက် ၆၀ နေထိုင်ခွင့် + ထိုင်းတွင် ရက် ၃၀ ထပ်တိုးနိုင်</p>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-3">
+                                ထိုင်းနိုင်ငံတွင် ကာလရှည် အလည်အပတ် နေထိုင်လိုသူများနှင့် ဒစ်ဂျစ်တယ် ခရီးသွားများအတွက် စိတ်ချရသော TR ဗီဇာ ဝန်ဆောင်မှု ဖြစ်ပါသည်။
+                            </p>
+                            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700 border-t border-slate-100 pt-4">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>ဗီယင်ကျန်း ထိုင်းသံရုံး ရက်ချိန်း ကြိုတင်ယူပေးခြင်း</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>လျှောက်လွှာပုံစံ ဖြည့်သွင်းခြင်းနှင့် ဟိုတယ်/လေယာဉ် အထောက်အထား စီစဉ်ခြင်း</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>ဘဏ်စာအုပ် လက်ကျန်ငွေ အထောက်အထား ကြိုတင်စစ်ဆေးပေးခြင်း</span></li>
+                            </ul>
+                        </div>
+                        <button onclick="scrollToForm('TR', 'အလည်အပတ်ဗီဇာ (Tourist Visa TR)')" class="mt-6 w-full py-3 rounded-xl border-2 border-[#0F294A] text-[#0F294A] font-bold text-xs sm:text-sm hover:bg-[#0F294A] hover:text-white transition">
+                            TR ဗီဇာ အသေးစိတ် မေးမြန်းရန်
+                        </button>
+                    </div>
+
+                    <!-- Service Card 2 (Featured) -->
+                    <div class="bg-[#0F294A] text-white rounded-2xl border-2 border-[#D97706] p-7 shadow-xl relative flex flex-col justify-between">
+                        <span class="absolute -top-3.5 right-6 bg-[#D97706] text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow">
+                            လူကြိုက်အများဆုံး
+                        </span>
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-white/10 text-amber-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-suitcase-rolling"></i>
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white">အစအဆုံး VIP ပက်ကေ့ချ် (All-Inclusive VIP)</h3>
+                            <p class="text-xs font-semibold text-amber-400 mt-1">VIP ကား အသွားအပြန် + ဟိုတယ် + နယ်စပ်ဖြတ်ကျော် ဝန်ဆောင်မှု</p>
+                            <p class="text-xs sm:text-sm text-slate-200 mt-3">
+                                ပတ်စ်ပို့ ယူဆောင်လာရုံဖြင့် ဘန်ကောက်မှ ဗီယင်ကျန်းသို့ သက်တောင့်သက်သာ သွားရောက်နိုင်ပြီး ခရီးစဉ်တစ်လျှောက် မြန်မာဝန်ထမ်းကိုယ်တိုင် လိုက်ပါကူညီပေးပါသည်။
+                            </p>
+                            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-100 border-t border-white/10 pt-4">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amber-400 mt-1"></i><span>ဘန်ကောက်/ပတ္တရားမှ အဲကွန်း VIP ဗန်ကား အသွားအပြန်</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amber-400 mt-1"></i><span>ဗီယင်ကျန်းမြို့လယ် သန့်ရှင်းသပ်ရပ်သော ဟိုတယ် တည်းခိုခွင့်</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amber-400 mt-1"></i><span>ထိုင်း-လာအို ချစ်ကြည်ရေးတံတား နယ်စပ်ဖြတ်ကျော် ကူညီမှု</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-amber-400 mt-1"></i><span>သံရုံးစာရွက်စာတမ်း တင်သွင်းခြင်းနှင့် ပတ်စ်ပို့ ပြန်လည်ထုတ်ယူခြင်း</span></li>
+                            </ul>
+                        </div>
+                        <button onclick="scrollToForm('TR', 'အစအဆုံး VIP ပက်ကေ့ချ်')" class="mt-6 w-full py-3 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-lg transition">
+                            VIP ခရီးစဉ် ဘွတ်ကင်တင်ရန်
+                        </button>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#0F294A] flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-[#0F294A]">Non-Immigrant B / O / ED ဗီဇာ</h3>
+                            <p class="text-xs font-semibold text-amber-600 mt-1">အလုပ်ဗီဇာ / မိသားစုဗီဇာ / ကျောင်းသားဗီဇာ</p>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-3">
+                                ထိုင်းကုမ္ပဏီ ဝန်ထမ်းများ၊ ကျောင်းဆရာ/မများ၊ ထိုင်းနိုင်ငံသားနှင့် အိမ်ထောင်ပြုထားသူများနှင့် ကျောင်းသားများအတွက် စာရွက်စာတမ်း အသေးစိတ် စစ်ဆေးလျှောက်ထားပေးပါသည်။
+                            </p>
+                            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700 border-t border-slate-100 pt-4">
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>ကုမ္ပဏီစာရွက်စာတမ်း၊ WP3 နှင့် ကျောင်းထောက်ခံစာ စစ်ဆေးခြင်း</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>လက်ထပ်စာချုပ် (Kor Ror 2) နှင့် ဘဏ်စာရင်း စစ်ဆေးပေးခြင်း</span></li>
+                                <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span>ဗီယင်ကျန်းမြေပြင် တာဝန်ခံမှ သံရုံးတင်သည်အထိ ကူညီပေးခြင်း</span></li>
+                            </ul>
+                        </div>
+                        <button onclick="scrollToForm('NON_B', 'Non-Immigrant B / O / ED ဗီဇာ')" class="mt-6 w-full py-3 rounded-xl border-2 border-[#0F294A] text-[#0F294A] font-bold text-xs sm:text-sm hover:bg-[#0F294A] hover:text-white transition">
+                            Non-Immigrant ဗီဇာ တိုင်ပင်ရန်
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Option 1: 4-Step How It Works Timeline -->
+        <section id="opt1-process" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-extrabold text-[#D97706]">ရှင်းလင်းတိကျသော လုပ်ငန်းစဉ်</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F294A] mt-1">ဗီယင်ကျန်း ဗီဇာလျှောက်ထားမှု အဆင့် ၄ ဆင့်</h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="w-10 h-10 rounded-full bg-[#0F294A] text-amber-400 font-display font-extrabold text-sm flex items-center justify-center mb-4">၁</span>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-[#0F294A]">စာရွက်စာတမ်း စစ်ဆေးခြင်း</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">ခရီးမထွက်ခင် ပတ်စ်ပို့နှင့် စာရွက်စာတမ်းများကို LINE / WhatsApp မှ ပေးပို့ပါ။ ကျွန်ုပ်တို့မှ အပြည့်အစုံ ကြိုတင်စစ်ဆေးပေးပါမည်။</p>
+                    </div>
+                    <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="w-10 h-10 rounded-full bg-[#0F294A] text-amber-400 font-display font-extrabold text-sm flex items-center justify-center mb-4">၂</span>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-[#0F294A]">VIP ကားဖြင့် ထွက်ခွာခြင်း</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">ထိုင်းနိုင်ငံမှ သက်တောင့်သက်သာ VIP ကားဖြင့် ထွက်ခွာပြီး နယ်စပ်တံတား ဖြတ်ကျော်ခြင်းနှင့် လာအိုဗီဇာတုံးထုခြင်းတို့ကို ကူညီပေးပါသည်။</p>
+                    </div>
+                    <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="w-10 h-10 rounded-full bg-[#0F294A] text-amber-400 font-display font-extrabold text-sm flex items-center justify-center mb-4">၃</span>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-[#0F294A]">ဗီယင်ကျန်း သံရုံးတင်ခြင်း</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">ကြိုတင်ယူထားသော ရက်ချိန်းအတိုင်း ဗီယင်ကျန်း ထိုင်းသံရုံးတွင် စာရွက်စာတမ်း တင်သွင်းပြီး ဟိုတယ်တွင် အေးချမ်းစွာ အနားယူနိုင်ပါသည်။</p>
+                    </div>
+                    <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="w-10 h-10 rounded-full bg-[#D97706] text-white font-display font-extrabold text-sm flex items-center justify-center mb-4">၄</span>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-[#0F294A]">ဗီဇာရရှိပြီး ပြန်လည်ရောက်ရှိခြင်း</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">နောက်တစ်နေ့ နေ့လယ်တွင် ဗီဇာတုံးထုပြီး ပတ်စ်ပို့ကို ပြန်လည်ထုတ်ယူကာ ထိုင်းနိုင်ငံသို့ ဘေးကင်းလုံခြုံစွာ ပြန်လည်ပို့ဆောင်ပေးပါသည်။</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Option 1: FAQ Accordion -->
+        <section id="opt1-faq" class="py-16 sm:py-20 bg-slate-50">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-extrabold text-[#D97706]">သိလိုသည်များ ဖြေကြားချက်</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F294A] mt-1">အမေးများသော မေးခွန်းများနှင့် အဖြေများ</h2>
+                </div>
+
+                <div class="space-y-3" id="opt1-accordion">
+                    <!-- FAQ Item 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-[#0F294A] text-xs sm:text-sm hover:bg-slate-50 transition">
+                            <span>ဗီယင်ကျန်း ဗီဇာခရီးစဉ်တစ်ခုလုံး အချိန်ဘယ်နှစ်ရက် ကြာမြင့်ပါသလဲ?</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200 shrink-0 ml-2"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3">
+                            ပုံမှန်အားဖြင့် ဗီယင်ကျန်း ထိုင်းသံရုံးသည် ပထမနေ့ နံနက်ပိုင်းတွင် စာရွက်စာတမ်းတင်ပြီး ဒုတိယနေ့ မွန်းလွဲပိုင်းတွင် ဗီဇာထုတ်ပေးပါသည်။ ဘန်ကောက်မှ အသွားအပြန် ညအိပ်ကားခရီးစဉ် အပါအဝင် စုစုပေါင်း ၃ ရက် / ၂ ည ကြာမြင့်ပါသည်။
+                        </div>
+                    </div>
+                    <!-- FAQ Item 2 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-[#0F294A] text-xs sm:text-sm hover:bg-slate-50 transition">
+                            <span>ထိုင်းသံရုံး ရက်ချိန်း (Appointment) ကို ကိုယ်တိုင်ယူရန် လိုအပ်ပါသလား?</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200 shrink-0 ml-2"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3">
+                            မလိုအပ်ပါ။ ဗီယင်ကျန်း ထိုင်းသံရုံး ရက်ချိန်းများသည် ရက်သတ္တပတ်ပေါင်းများစွာ ကြိုတင်ပြည့်နေတတ်သော်လည်း မျိုးမင်း ဗီဇာဝန်ဆောင်မှုမှ သင့်အတွက် တရားဝင် ရက်ချိန်းစလစ်ကို အာမခံဖြင့် ကြိုတင်ရယူ ပရင့်ထုတ်ပေးပါသည်။
+                        </div>
+                    </div>
+                    <!-- FAQ Item 3 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-[#0F294A] text-xs sm:text-sm hover:bg-slate-50 transition">
+                            <span>ပတ်စ်ပို့ သက်တမ်းနှင့် နယ်စပ်ဖြတ်ကျော်ရန် ငွေသား ဘယ်လောက်လိုအပ်ပါသလဲ?</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200 shrink-0 ml-2"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3">
+                            သင့်ပတ်စ်ပို့တွင် အနည်းဆုံး သက်တမ်း ၆ လ ကျန်ရှိရမည်ဖြစ်ပြီး စာရွက်အလွတ် အနည်းဆုံး ၂ မျက်နှာ ရှိရပါမည်။ ထို့အပြင် လာအိုနယ်စပ် ဗီဇာကြေးအတွက် အမေရိကန်ဒေါ်လာ ($40 USD ခန့်) နှင့် ထိုင်းနိုင်ငံသို့ ပြန်ဝင်ချိန် ပြသရန် ငွေသား ဘတ် ၂၀,၀၀၀ ယူဆောင်လာရန် လိုအပ်ပါသည်။
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Option 1: Footer CTA -->
+        <footer id="opt1-contact" class="bg-[#0F294A] text-white pt-14 pb-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="bg-[#163863] rounded-2xl p-6 sm:p-10 border border-white/10 flex flex-col lg:flex-row items-center justify-between gap-6 mb-10">
+                    <div>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">ဗီယင်ကျန်း ဗီဇာခရီးစဉ် စတင်စီစဉ်ရန် အဆင်သင့်ဖြစ်ပြီလား?</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm mt-1">မြန်မာဘာသာဖြင့် အသေးစိတ် မေးမြန်းဆွေးနွေးရန် အောက်ပါ ချန်နယ်များမှ တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                        <button onclick="showToast('WhatsApp သို့ ဆက်သွယ်နေပါသည်', 'မျိုးမင်း လာအို-ဗီယင်ကျန်း ထိုင်းဗီဇာ WhatsApp ဝန်ဆောင်မှုသို့ ချိတ်ဆက်နေပါသည်...')" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+                        </button>
+                        <button onclick="showToast('LINE သို့ ဆက်သွယ်နေပါသည်', 'မျိုးမင်း ဗီဇာဝန်ဆောင်မှု LINE အကောင့်သို့ ချိတ်ဆက်နေပါသည်...')" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-[#06C755] hover:opacity-90 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-line text-lg"></i> LINE ဖြင့် ဆက်သွယ်ရန်
+                        </button>
+                        <a href="https://web.facebook.com/people/MyoMin-LAOS-Vientiane-Thailand-Visa-Service/61551117325390/" target="_blank" rel="noopener" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-facebook-messenger text-lg"></i> Facebook Page
+                        </a>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4 border-t border-white/10 pt-6">
+                    <p>© ၂၀၂၆ မျိုးမင်း လာအို-ဗီယင်ကျန်း ထိုင်းဗီဇာ ဝန်ဆောင်မှု (MyoMin LAOS Vientiane Thailand Visa Service)။ မူပိုင်ခွင့်အားလုံး လက်ဝယ်ရှိသည်။</p>
+                    <p>ဒီဇိုင်း ၁ - ယုံကြည်စိတ်ချရသော ဝန်ဆောင်မှု ပုံစံ</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- =====================================================================
+         OPTION 2: EXPRESS TRAVEL & CONCIERGE
+         Palette: Warm Emerald/Teal (#0D9488), Sunset Coral/Orange (#F97316), Sand/Cream (#FFFBEB)
+         ===================================================================== -->
+    <div id="layout-2" class="layout-panel hidden bg-[#FFFBEB] text-slate-800 pb-24">
+        <!-- Option 2 Navbar -->
+        <header class="bg-[#FFFBEB]/90 backdrop-blur border-b border-amber-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0D9488] to-teal-700 text-white flex items-center justify-center shadow-md shrink-0">
+                        <i class="fa-solid fa-compass text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-base sm:text-lg text-teal-950 block">မျိုးမင်း VIP ခရီးသွားနှင့် ဗီဇာဝန်ဆောင်မှု</span>
+                        <span class="text-xs font-semibold text-[#0D9488]">MyoMin LAOS Vientiane Express Concierge</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-xs sm:text-sm font-semibold text-teal-900">
+                    <a href="#opt2-calculator" class="hover:text-[#F97316] transition">ပက်ကေ့ချ် တွက်ချက်စက်</a>
+                    <a href="#opt2-checklist" class="hover:text-[#F97316] transition">ယူဆောင်လာရမည့် စာရွက်စာတမ်းများ</a>
+                    <a href="#opt2-reviews" class="hover:text-[#F97316] transition">ခရီးသည်များ၏ မှတ်ချက်များ</a>
+                </div>
+                <button onclick="showToast('VIP ခရီးသွား အကြံပေးဌာန အသင့်ရှိနေပါသည်', 'သင်သွားရောက်လိုသော ရက်စွဲနှင့် ဗီဇာအမျိုးအစားကို ပြောပြပေးပါ။')"
+                    class="px-4 py-2.5 rounded-full bg-[#F97316] hover:bg-orange-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-orange-500/20 transition flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-paper-plane"></i> <span>ခရီးစဉ် စီစဉ်မည်</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Option 2 Split-Screen Hero + Interactive Package Calculator -->
+        <section id="opt2-calculator" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Hospitality Story -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-100 text-[#0D9488] text-xs font-extrabold">
+                        <i class="fa-solid fa-sun text-[#F97316]"></i> စိတ်အေးချမ်းသာစွာ သွားရောက်မည့် ထိုင်း ↔ လာအို ဗီဇာခရီးစဉ်
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-teal-950">
+                        သင်၏ ထိုင်းဗီဇာခရီးစဉ်ကို <span class="text-[#0D9488]">အဆင်ပြေချောမွေ့</span> ပြီး <span class="text-[#F97316]">သက်တောင့်သက်သာ</span> ဖြစ်စေပါ။
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-700">
+                        ရှုပ်ထွေးသော သံရုံးဖောင်များ၊ နယ်စပ်တန်းစီရမှုများနှင့် ဟိုတယ်ရှာဖွေရခြင်းများအတွက် စိတ်ပူစရာမလိုပါ။ <strong>မျိုးမင်း လာအို-ဗီယင်ကျန်း ထိုင်းဗီဇာ ဝန်ဆောင်မှု</strong> မှ ခရီးစဉ်တစ်လျှောက် နွေးထွေးစွာ ကြိုဆိုကူညီပေးနေပါသည်။
+                    </p>
+
+                    <!-- Hospitality Highlights -->
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div class="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-sm">
+                            <div class="text-xl sm:text-2xl font-extrabold text-[#0D9488]">၉၉.၈%</div>
+                            <div class="text-xs font-semibold text-slate-600 mt-0.5">ပထမအကြိမ် သံရုံးဗီဇာ အောင်မြင်မှုနှုန်း</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-sm">
+                            <div class="text-xl sm:text-2xl font-extrabold text-[#F97316]">၂၄ နာရီ</div>
+                            <div class="text-xs font-semibold text-slate-600 mt-0.5">မြန်မာဝန်ထမ်းကိုယ်တိုင် လိုက်ပါကူညီမှု</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Visa Package Calculator / Selector -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-200/80">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                        <div>
+                            <span class="text-xs font-extrabold text-[#F97316]">ဗီဇာပက်ကေ့ချ် တွက်ချက်စက်</span>
+                            <h2 class="font-display text-lg sm:text-xl font-extrabold text-teal-950">သင်နှင့်ကိုက်ညီမည့် ဝန်ဆောင်မှုကို ရွေးချယ်ပါ</h2>
+                        </div>
+                        <span class="w-10 h-10 rounded-2xl bg-teal-50 text-[#0D9488] flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-sliders text-lg"></i>
+                        </span>
+                    </div>
+
+                    <!-- Step A: Select Visa Type -->
+                    <div class="mb-5">
+                        <label class="block text-xs font-extrabold text-slate-500 mb-2">၁။ ဗီဇာအမျိုးအစား ရွေးချယ်ပါ</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="calc-visa-group">
+                            <button type="button" onclick="updateCalculator('visa', 'TR')" data-val="TR"
+                                class="calc-visa-btn p-3 rounded-2xl border-2 border-[#0D9488] bg-teal-50/70 text-left transition">
+                                <div class="font-bold text-xs sm:text-sm text-teal-950">အလည်အပတ် (TR)</div>
+                                <div class="text-[11px] text-teal-700">ရက် ၆၀ + ၃၀</div>
+                            </button>
+                            <button type="button" onclick="updateCalculator('visa', 'NON_O')" data-val="NON_O"
+                                class="calc-visa-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-teal-300 text-left transition">
+                                <div class="font-bold text-xs sm:text-sm text-slate-800">မိသားစု (Non-O)</div>
+                                <div class="text-[11px] text-slate-500">အိမ်ထောင်သည်/မှီခို</div>
+                            </button>
+                            <button type="button" onclick="updateCalculator('visa', 'NON_B')" data-val="NON_B"
+                                class="calc-visa-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-teal-300 text-left transition">
+                                <div class="font-bold text-xs sm:text-sm text-slate-800">အလုပ်ဗီဇာ (Non-B)</div>
+                                <div class="text-[11px] text-slate-500">ကုမ္ပဏီ / ကျောင်းဆရာ</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step B: Select Transport & Stay Option -->
+                    <div class="mb-6">
+                        <label class="block text-xs font-extrabold text-slate-500 mb-2">၂။ ခရီးသွားလာမှုနှင့် ဝန်ဆောင်မှုအဆင့် ရွေးချယ်ပါ</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="calc-transport-group">
+                            <button type="button" onclick="updateCalculator('transport', 'VIP_ALL')" data-val="VIP_ALL"
+                                class="calc-trans-btn p-3.5 rounded-2xl border-2 border-[#F97316] bg-orange-50/60 text-left transition">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="font-bold text-xs sm:text-sm text-slate-900">VIP ကား + ဟိုတယ် အစအဆုံး</span>
+                                    <i class="fa-solid fa-crown text-[#F97316] text-xs shrink-0"></i>
+                                </div>
+                                <div class="text-[11px] text-slate-600 mt-1">ဘန်ကောက်/ပတ္တရား အသွားအပြန် + ဗီယင်ကျန်း ဟိုတယ်</div>
+                            </button>
+                            <button type="button" onclick="updateCalculator('transport', 'VIENTIANE_ONLY')" data-val="VIENTIANE_ONLY"
+                                class="calc-trans-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-orange-300 text-left transition">
+                                <div class="font-bold text-xs sm:text-sm text-slate-900">ဗီယင်ကျန်း သံရုံးဝန်ဆောင်မှု သီးသန့်</div>
+                                <div class="text-[11px] text-slate-600 mt-1">ကိုယ်တိုင်လေယာဉ်ဖြင့်လာပြီး ဗီယင်ကျန်းတွင် ဆုံရန်</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Output Box -->
+                    <div class="bg-gradient-to-br from-teal-950 to-[#0D9488] text-white rounded-2xl p-5 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3">
+                            <div>
+                                <span class="text-[11px] text-teal-200 font-semibold block">ကြာမြင့်ချိန်နှင့် ခန့်မှန်းကုန်ကျစရိတ်</span>
+                                <div id="calc-timeline" class="font-display font-extrabold text-base sm:text-lg text-white">၃ ရက် / ၂ ည (၁၁,၅၀၀ ဘတ်)</div>
+                            </div>
+                            <span id="calc-badge" class="px-3 py-1 rounded-full bg-[#F97316] text-white text-xs font-bold">
+                                သံရုံးရက်ချိန်း + ဟိုတယ် အပါအဝင်
+                            </span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] text-teal-200 font-semibold block mb-1">ပါဝင်သော ဝန်ဆောင်မှုများနှင့် လိုအပ်ချက် အကျဉ်းချုပ်-</span>
+                            <p id="calc-summary" class="text-xs sm:text-sm text-teal-50">
+                                ဘန်ကောက်မှ VIP ဗန်ကား အသွားအပြန်၊ နယ်စပ်တံတား ဖြတ်ကျော်ကူညီမှု၊ ဗီယင်ကျန်း ဟိုတယ်၊ ထိုင်းသံရုံး TR ရက်ချိန်းနှင့် ပတ်စ်ပို့ ပြန်ထုတ်ပေးခြင်းတို့ ပါဝင်ပါသည်။ ပတ်စ်ပို့ (၆ လသက်တမ်း)၊ ဓာတ်ပုံ ၂ ပုံနှင့် ဘတ် ၂၀,၀၀၀ ဘဏ်စာအုပ် ယူဆောင်လာပါ။
+                            </p>
+                        </div>
+                        <button onclick="showToast('ပက်ကေ့ချ် ရွေးချယ်ပြီးပါပြီ', 'သင်ရွေးချယ်ထားသော ဗီယင်ကျန်း ဗီဇာပက်ကေ့ချ်အတွက် ခုံနေရာ စစ်ဆေးရန် LINE သို့မဟုတ် WhatsApp မှ ဆက်သွယ်ပေးပါ။')"
+                            class="w-full mt-2 py-3 rounded-xl bg-[#F97316] hover:bg-orange-600 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+                            <span>ဤပက်ကေ့ချ်ဖြင့် ခုံနေရာ စစ်ဆေးရန်</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Option 2: Interactive Visual Checklist ("ယူဆောင်လာရမည့် စာရွက်စာတမ်းများ") -->
+        <section id="opt2-checklist" class="py-14 bg-white border-y border-amber-200/70">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold text-[#0D9488]">ခရီးမထွက်ခင် ကြိုတင်ပြင်ဆင်ရန်</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-teal-950 mt-1">ယူဆောင်လာရမည့် စာရွက်စာတမ်းများ</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">သင့်ထံတွင် အဆင်သင့်ရှိပြီးသား စာရွက်စာတမ်းများကို အမှန်ခြစ်ပြီး ပြင်ဆင်မှု ရာခိုင်နှုန်းကို စစ်ဆေးကြည့်ပါ။</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 px-4 py-2.5 rounded-2xl flex items-center gap-3 shrink-0">
+                        <span class="text-xs font-bold text-slate-700">ပြင်ဆင်ပြီးစီးမှု-</span>
+                        <span id="checklist-progress-text" class="font-display font-extrabold text-sm sm:text-base text-[#0D9488]">၂ / ၆ ခု အဆင်သင့်ဖြစ်ပြီ (၃၃%)</span>
+                    </div>
+                </div>
+
+                <!-- Visual Progress Bar -->
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-8 border border-slate-200">
+                    <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-[#0D9488] to-[#F97316] transition-all duration-300" style="width: 33.3%;"></div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="interactive-checklist-grid">
+                    <!-- Checklist Item 1 -->
+                    <label class="checklist-card cursor-pointer p-4 rounded-2xl border-2 border-[#0D9488] bg-teal-50/40 flex items-start gap-3.5 transition select-none">
+                        <input type="checkbox" checked onchange="updateChecklistCount(this)" class="mt-1.5 w-5 h-5 rounded accent-[#0D9488] cursor-pointer shrink-0">
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm text-teal-950">ပတ်စ်ပို့ မူရင်း (Passport)</div>
+                            <p class="text-xs text-slate-600 mt-0.5">အနည်းဆုံး သက်တမ်း ၆ လ ကျန်ရှိရမည်ဖြစ်ပြီး စာရွက်အလွတ် ၂ မျက်နှာ ပါရှိရပါမည်။</p>
+                        </div>
+                    </label>
+                    <!-- Checklist Item 2 -->
+                    <label class="checklist-card cursor-pointer p-4 rounded-2xl border-2 border-[#0D9488] bg-teal-50/40 flex items-start gap-3.5 transition select-none">
+                        <input type="checkbox" checked onchange="updateChecklistCount(this)" class="mt-1.5 w-5 h-5 rounded accent-[#0D9488] cursor-pointer shrink-0">
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm text-teal-950">ပတ်စ်ပို့ ဓာတ်ပုံ ၂ ပုံ</div>
+                            <p class="text-xs text-slate-600 mt-0.5">၆ လအတွင်း ရိုက်ကူးထားသော နောက်ခံအဖြူ 3.5 x 4.5 cm ရောင်စုံဓာတ်ပုံ ၂ ပုံ။</p>
+                        </div>
+                    </label>
+                    <!-- Checklist Item 3 -->
+                    <label class="checklist-card cursor-pointer p-4 rounded-2xl border-2 border-slate-200 hover:border-teal-300 bg-white flex items-start gap-3.5 transition select-none">
+                        <input type="checkbox" onchange="updateChecklistCount(this)" class="mt-1.5 w-5 h-5 rounded accent-[#0D9488] cursor-pointer shrink-0">
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm text-teal-950">ဘဏ်စာအုပ် အပ်ဒိတ် (Bank Statement)</div>
+                            <p class="text-xs text-slate-600 mt-0.5">TR ဗီဇာအတွက် အနည်းဆုံး ဘတ် ၂၀,၀၀၀ နှင့် Non-O အတွက် ဘတ် ၄ သိန်း/၈ သိန်း ပြသရန်။</p>
+                        </div>
+                    </label>
+                    <!-- Checklist Item 4 -->
+                    <label class="checklist-card cursor-pointer p-4 rounded-2xl border-2 border-slate-200 hover:border-teal-300 bg-white flex items-start gap-3.5 transition select-none">
+                        <input type="checkbox" onchange="updateChecklistCount(this)" class="mt-1.5 w-5 h-5 rounded accent-[#0D9488] cursor-pointer shrink-0">
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm text-teal-950">လာအိုနယ်စပ် ဗီဇာကြေး (USD)</div>
+                            <p class="text-xs text-slate-600 mt-0.5">ချစ်ကြည်ရေးတံတားတွင် လာအိုဗီဇာ တုံးထုရန် သန့်ရှင်းသော $40 USD ငွေသား။</p>
+                        </div>
+                    </label>
+                    <!-- Checklist Item 5 -->
+                    <label class="checklist-card cursor-pointer p-4 rounded-2xl border-2 border-slate-200 hover:border-teal-300 bg-white flex items-start gap-3.5 transition select-none">
+                        <input type="checkbox" onchange="updateChecklistCount(this)" class="mt-1.5 w-5 h-5 rounded accent-[#0D9488] cursor-pointer shrink-0">
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm text-teal-950">သံရုံး ရက်ချိန်းစလစ် (Appointment)</div>
+                            <p class="text-xs text-slate-600 mt-0.5">ဘားကုဒ်ပါ ရက်ချိန်းစာရွက် (မျိုးမင်း ဝန်ဆောင်မှုမှ ကြိုတင်ယူပြီး ပရင့်ထုတ်ပေးပါသည်)။</p>
+                        </div>
+                    </label>
+                    <!-- Checklist Item 6 -->
+                    <label class="checklist-card cursor-pointer p-4 rounded-2xl border-2 border-slate-200 hover:border-teal-300 bg-white flex items-start gap-3.5 transition select-none">
+                        <input type="checkbox" onchange="updateChecklistCount(this)" class="mt-1.5 w-5 h-5 rounded accent-[#0D9488] cursor-pointer shrink-0">
+                        <div>
+                            <div class="font-bold text-xs sm:text-sm text-teal-950">ဗီဇာအမျိုးအစားအလိုက် ထောက်ခံစာများ</div>
+                            <p class="text-xs text-slate-600 mt-0.5">Non-O အတွက် လက်ထပ်စာချုပ် / Non-B အတွက် WP3 နှင့် ကုမ္ပဏီစာရွက်စာတမ်းများ။</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Option 2: Verified Client Reviews in Burmese -->
+        <section id="opt2-reviews" class="py-16 max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-extrabold text-[#F97316]">ခရီးသည်များ၏ အတွေ့အကြုံများ</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-teal-950 mt-1">ကိုယ်တိုင်သွားရောက်ခဲ့သူများ၏ ယုံကြည်စိတ်ချမှု</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-amber-200/80 shadow-sm">
+                    <div class="flex items-center gap-1 text-[#F97316] text-xs mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700">
+                        "ဘန်ကောက်ကနေ ဗီယင်ကျန်းကို Tourist Visa သွားလျှောက်တာ အရမ်းအဆင်ပြေပါတယ်။ မထွက်ခင်ကတည်းက ဘဏ်စာအုပ်နဲ့ စာရွက်စာတမ်းတွေကို သေချာစစ်ပေးပြီး ဟိုတယ်ကလည်း သန့်ရှင်းပါတယ်။"
+                    </p>
+                    <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100">
+                        <div class="w-9 h-9 rounded-full bg-teal-100 text-[#0D9488] font-bold text-xs flex items-center justify-center shrink-0">ကဇ</div>
+                        <div>
+                            <div class="text-xs font-bold text-teal-950">ကိုကျော်ဇင် • ဘန်ကောက်</div>
+                            <div class="text-[11px] text-slate-500">အလည်အပတ်ဗီဇာ (Tourist Visa TR)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-amber-200/80 shadow-sm">
+                    <div class="flex items-center gap-1 text-[#F97316] text-xs mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700">
+                        "Non-O အိမ်ထောင်သည်ဗီဇာ လျှောက်ဖို့ စာရွက်စာတမ်းတွေ စိတ်ပူနေခဲ့တာပါ။ မျိုးမင်း ဝန်ဆောင်မှုအဖွဲ့က လိုအပ်တဲ့ မိတ္တူတွေကို ကြိုပြင်ပေးလို့ သံရုံးမှာ ဘာအခက်အခဲမှ မရှိဘဲ ဗီဇာရခဲ့ပါတယ်။"
+                    </p>
+                    <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100">
+                        <div class="w-9 h-9 rounded-full bg-orange-100 text-[#F97316] font-bold text-xs flex items-center justify-center shrink-0">မသ</div>
+                        <div>
+                            <div class="text-xs font-bold text-teal-950">မသီတာအေး • ပတ္တရား</div>
+                            <div class="text-[11px] text-slate-500">မိသားစုဗီဇာ (Non-O Marriage)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-amber-200/80 shadow-sm">
+                    <div class="flex items-center gap-1 text-[#F97316] text-xs mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700">
+                        "Facebook Messenger နဲ့ LINE ကနေ မေးသမျှ မြန်မြန်ဆန်ဆန် ပြန်ဖြေပေးပါတယ်။ နောင်ခိုင် နယ်စပ်တံတားမှာလည်း ကိုယ်တိုင်လိုက်ပါ ကူညီပေးလို့ စိတ်ချမ်းသာရပါတယ်။"
+                    </p>
+                    <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100">
+                        <div class="w-9 h-9 rounded-full bg-teal-100 text-[#0D9488] font-bold text-xs flex items-center justify-center shrink-0">မမ</div>
+                        <div>
+                            <div class="text-xs font-bold text-teal-950">မမေသူ • ချင်းမိုင်</div>
+                            <div class="text-[11px] text-slate-500">အလုပ်ဗီဇာ (Non-B Work Visa)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Option 2: Sticky Quick-Chat Bar (Messenger / LINE / WhatsApp / ဖုန်းခေါ်ဆိုရန်) -->
+        <div class="fixed bottom-0 inset-x-0 z-40 bg-teal-950/95 backdrop-blur border-t border-teal-800 px-3 sm:px-4 py-3 shadow-2xl">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2 text-white">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                    <span class="text-xs sm:text-sm font-bold">တိုက်ရိုက်ဆက်သွယ်ရန်-</span>
+                    <span class="hidden lg:inline text-xs text-teal-200">လာမည့် အပတ် ဗီယင်ကျန်း ခရီးစဉ် ခုံနေရာများ မေးမြန်းနိုင်ပါသည်</span>
+                </div>
+                <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                    <a href="https://web.facebook.com/people/MyoMin-LAOS-Vientiane-Thailand-Visa-Service/61551117325390/" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-brands fa-facebook-messenger text-sm"></i> Messenger
+                    </a>
+                    <button onclick="showToast('LINE ဝန်ဆောင်မှု', 'မျိုးမင်း ဗီဇာဝန်ဆောင်မှု LINE အကောင့်သို့ ချိတ်ဆက်နေပါသည်...')" class="px-3 py-2 rounded-xl bg-[#06C755] hover:opacity-90 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-brands fa-line text-sm"></i> LINE
+                    </button>
+                    <button onclick="showToast('WhatsApp ဝန်ဆောင်မှု', 'မျိုးမင်း ဗီဇာဝန်ဆောင်မှု WhatsApp သို့ ချိတ်ဆက်နေပါသည်...')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                    </button>
+                    <button onclick="showToast('ဖုန်းခေါ်ဆိုရန်', 'ထိုင်းဖုန်းနံပါတ် +66 8X-XXX-XXXX သို့ တိုက်ရိုက် ခေါ်ဆိုနိုင်ပါသည်။')" class="px-3 py-2 rounded-xl bg-[#F97316] hover:bg-orange-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-phone text-xs"></i> ဖုန်းခေါ်ဆိုရန်
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================================
+         OPTION 3: MINIMALIST FAST-TRACK & MOBILE-FIRST
+         Palette: Slate Dark (#0F172A), Electric Cyan/Blue (#38BDF8), Clean Light Gray cards
+         ===================================================================== -->
+    <div id="layout-3" class="layout-panel hidden bg-[#0F172A] text-white">
+        <!-- Option 3 Minimalist Nav -->
+        <header class="border-b border-slate-800/90 bg-[#0F172A]/90 backdrop-blur">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-[#38BDF8] text-[#0F172A] flex items-center justify-center font-extrabold text-base shrink-0">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-sm sm:text-base text-white block">
+                            မျိုးမင်း <span class="text-[#38BDF8]">အမြန်ဗီဇာ</span> ဝန်ဆောင်မှု
+                        </span>
+                        <span class="text-[11px] text-slate-400 hidden sm:block">MyoMin LAOS Vientiane Thailand Visa Service</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-400">
+                    <a href="#opt3-schedule" class="hover:text-[#38BDF8] transition">ထွက်ခွာမည့် အချိန်ဇယား</a>
+                    <a href="#opt3-compare" class="hover:text-[#38BDF8] transition">နှိုင်းယှဉ်ချက်ဇယား</a>
+                    <a href="#opt3-docs" class="hover:text-[#38BDF8] transition">လိုအပ်သော စာရွက်စာတမ်းများ</a>
+                </div>
+                <button onclick="openSeatModal('လာမည့် အနီးဆုံး ဗီယင်ကျန်း VIP ခရီးစဉ်')"
+                    class="px-4 py-2 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#0F172A] font-extrabold text-xs sm:text-sm transition shrink-0">
+                    ခုံနေရာ ကြိုတင်ထိန်းသိမ်းမည်
+                </button>
+            </div>
+        </header>
+
+        <!-- Option 3 Bold Hero + Live Next Departure Schedule Table -->
+        <section id="opt3-schedule" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+            <div class="max-w-3xl">
+                <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-[#38BDF8] text-xs font-bold mb-5">
+                    <span class="w-2 h-2 rounded-full bg-[#38BDF8] animate-ping"></span>
+                    <span>နောက်ထပ် ဘန်ကောက် → ဗီယင်ကျန်း VIP ထွက်ခွာရန် ကျန်ရှိချိန်-</span>
+                    <span id="live-countdown" class="font-mono text-white">၀၂ ရက် : ၁၄ နာရီ : ၃၈ မိနစ်</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-white">
+                    လာအိုနိုင်ငံ ဗီယင်ကျန်းမြို့သို့ အမြန်ဆုံးနှင့် အသေချာဆုံး <span class="text-[#38BDF8]">ထိုင်းဗီဇာ ဝန်ဆောင်မှု</span>
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base mt-4 max-w-2xl">
+                    သံရုံးရက်ချိန်း ကြိုတင်ရယူပြီးသား ဖြစ်ခြင်း၊ စာရွက်စာတမ်း အပြည့်အစုံ စစ်ဆေးပေးခြင်းနှင့် ဘန်ကောက်မှ VIP ကားဖြင့် တိုက်ရိုက်ထွက်ခွာနိုင်ခြင်း။ အောက်ပါ ခရီးစဉ်ဇယားမှ မိမိအဆင်ပြေမည့် ရက်ကို ရွေးချယ်ပြီး ၂၄ နာရီ အခမဲ့ ခုံနေရာ ထိန်းသိမ်းနိုင်ပါသည်။
+                </p>
+            </div>
+
+            <!-- Live Departure Schedule Table -->
+            <div class="mt-10 bg-slate-900/90 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                <div class="px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check text-[#38BDF8]"></i>
+                        <h2 class="font-display font-bold text-sm sm:text-base text-white">မကြာမီ ထွက်ခွာမည့် ဗီယင်ကျန်း VIP ခရီးစဉ် အချိန်ဇယား</h2>
+                    </div>
+                    <span class="text-xs text-slate-400">သံရုံးရက်ချိန်း + နယ်စပ်ဖြတ်ကျော် ကူညီမှု ပါဝင်ပြီး</span>
+                </div>
+
+                <div class="divide-y divide-slate-800">
+                    <!-- Departure Row 1 -->
+                    <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-800/40 transition">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="font-display font-extrabold text-sm sm:text-base text-white">ကြာသပတေးနေ့၊ နိုဝင်ဘာ ၂၆ ရက်</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-bold">ခုံ ၂ နေရာသာ ကျန်တော့သည်</span>
+                            </div>
+                            <p class="text-xs text-slate-400">လမ်းကြောင်း- ဘန်ကောက် / ပတ္တရား → နောင်ခိုင် → ဗီယင်ကျန်း (TR, Non-O, Non-B, Non-ED)</p>
+                        </div>
+                        <button onclick="openSeatModal('ကြာသပတေးနေ့၊ နိုဝင်ဘာ ၂၆ ရက် ခရီးစဉ်')"
+                            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#0F172A] font-extrabold text-xs sm:text-sm transition shrink-0">
+                            ခုံနေရာ ကြိုတင်ထိန်းသိမ်းမည် →
+                        </button>
+                    </div>
+
+                    <!-- Departure Row 2 -->
+                    <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-800/40 transition">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="font-display font-extrabold text-sm sm:text-base text-white">တနင်္ဂနွေနေ့၊ နိုဝင်ဘာ ၂၉ ရက်</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">ခုံ ၅ နေရာ ရရှိနိုင်သည်</span>
+                            </div>
+                            <p class="text-xs text-slate-400">လမ်းကြောင်း- ဘန်ကောက် → ဗီယင်ကျန်း VIP ဗန်ကား + ဟိုတယ် အစအဆုံး ပက်ကေ့ချ်</p>
+                        </div>
+                        <button onclick="openSeatModal('တနင်္ဂနွေနေ့၊ နိုဝင်ဘာ ၂၉ ရက် ခရီးစဉ်')"
+                            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-[#38BDF8] text-white hover:text-[#0F172A] border border-slate-700 font-bold text-xs sm:text-sm transition shrink-0">
+                            ခုံနေရာ ကြိုတင်ထိန်းသိမ်းမည် →
+                        </button>
+                    </div>
+
+                    <!-- Departure Row 3 -->
+                    <div class="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-800/40 transition">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="font-display font-extrabold text-sm sm:text-base text-white">ဗုဒ္ဓဟူးနေ့၊ ဒီဇင်ဘာ ၂ ရက်</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">ဘွတ်ကင် စတင်လက်ခံနေပြီ</span>
+                            </div>
+                            <p class="text-xs text-slate-400">လမ်းကြောင်း- ဘန်ကောက် / အူဒွန်ဌာနီ နယ်စပ်ဆုံရပ် → ဗီယင်ကျန်း ထိုင်းသံရုံး</p>
+                        </div>
+                        <button onclick="openSeatModal('ဗုဒ္ဓဟူးနေ့၊ ဒီဇင်ဘာ ၂ ရက် ခရီးစဉ်')"
+                            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-[#38BDF8] text-white hover:text-[#0F172A] border border-slate-700 font-bold text-xs sm:text-sm transition shrink-0">
+                            ခုံနေရာ ကြိုတင်ထိန်းသိမ်းမည် →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Option 3: Clean Light Gray Section (Comparison Table + Document Tabs) -->
+        <section class="bg-slate-100 text-slate-900 py-16 rounded-t-[2.5rem]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-16">
+
+                <!-- Comparison Table: ကိုယ်တိုင်သွားလျှင် vs MyoMin VIP နှင့်သွားလျှင် -->
+                <div id="opt3-compare">
+                    <div class="mb-8">
+                        <span class="text-xs font-extrabold text-sky-600">အသေးစိတ် နှိုင်းယှဉ်ချက်</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">ကိုယ်တိုင်သွားလျှင် vs MyoMin VIP နှင့်သွားလျှင်</h2>
+                    </div>
+
+                    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-900 text-white text-xs">
+                                        <th class="py-4 px-5">အဆင့် / ဝန်ဆောင်မှု</th>
+                                        <th class="py-4 px-5 text-slate-400">ကိုယ်တိုင်သွားလျှင် (DIY)</th>
+                                        <th class="py-4 px-5 text-[#38BDF8] bg-slate-800">MyoMin VIP နှင့်သွားလျှင်</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                                    <tr>
+                                        <td class="py-4 px-5 font-bold text-slate-800">ထိုင်းသံရုံး ရက်ချိန်း (Appointment)</td>
+                                        <td class="py-4 px-5 text-slate-500"><i class="fa-solid fa-xmark text-rose-500 mr-1.5"></i>ရက်သတ္တပတ်များစွာ ကြိုပြည့်နေတတ်သည်</td>
+                                        <td class="py-4 px-5 font-semibold text-slate-900 bg-sky-50/50"><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i>သံရုံးရက်ချိန်း အာမခံဖြင့် ကြိုတင်ရယူပေးသည်</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-4 px-5 font-bold text-slate-800">စာရွက်စာတမ်း စစ်ဆေးမှု</td>
+                                        <td class="py-4 px-5 text-slate-500"><i class="fa-solid fa-xmark text-rose-500 mr-1.5"></i>စာရွက်မစုံပါက သံရုံးတွင် ပယ်ချခံရနိုင်သည်</td>
+                                        <td class="py-4 px-5 font-semibold text-slate-900 bg-sky-50/50"><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i>မထွက်ခင် ၁၀၀% အပြည့်အစုံ ကြိုတင်စစ်ဆေးပေးသည်</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-4 px-5 font-bold text-slate-800">ကားခရီးစဉ်နှင့် ဗီယင်ကျန်း ဟိုတယ်</td>
+                                        <td class="py-4 px-5 text-slate-500"><i class="fa-solid fa-xmark text-rose-500 mr-1.5"></i>ကားအဆင့်ဆင့် စီးရပြီး ဟိုတယ်ကိုယ်တိုင်ရှာရသည်</td>
+                                        <td class="py-4 px-5 font-semibold text-slate-900 bg-sky-50/50"><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i>အိမ်တိုင်ရာရောက် VIP ဗန်ကား + ဟိုတယ် အဆင်သင့်</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-4 px-5 font-bold text-slate-800">ချစ်ကြည်ရေးတံတား နယ်စပ်ဖြတ်ကျော်မှု</td>
+                                        <td class="py-4 px-5 text-slate-500"><i class="fa-solid fa-xmark text-rose-500 mr-1.5"></i>ဘာသာစကား အခက်အခဲနှင့် တန်းစီစောင့်ဆိုင်းရသည်</td>
+                                        <td class="py-4 px-5 font-semibold text-slate-900 bg-sky-50/50"><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i>မြန်မာဝန်ထမ်းကိုယ်တိုင် အနီးကပ် လိုက်ပါကူညီပေးသည်</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compact Document Requirements Tabs (Tourist Visa / Non-B / Non-O / Non-ED) -->
+                <div id="opt3-docs">
+                    <div class="mb-6">
+                        <span class="text-xs font-extrabold text-sky-600">ဗီဇာအမျိုးအစားအလိုက် စစ်ဆေးရန်</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-1">လိုအပ်သော စာရွက်စာတမ်းများ</h2>
+                    </div>
+
+                    <!-- Tab Buttons -->
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <button onclick="switchDocTab('TR')" id="doc-tab-TR"
+                            class="doc-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0F172A] text-[#38BDF8] shadow transition">
+                            Tourist Visa (အလည်အပတ်ဗီဇာ)
+                        </button>
+                        <button onclick="switchDocTab('NON_B')" id="doc-tab-NON_B"
+                            class="doc-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-200 transition">
+                            Non-B (အလုပ်ဗီဇာ)
+                        </button>
+                        <button onclick="switchDocTab('NON_O')" id="doc-tab-NON_O"
+                            class="doc-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-200 transition">
+                            Non-O (မိသားစု/အိမ်ထောင်သည်)
+                        </button>
+                        <button onclick="switchDocTab('NON_ED')" id="doc-tab-NON_ED"
+                            class="doc-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-200 transition">
+                            Non-ED (ကျောင်းသားဗီဇာ)
+                        </button>
+                    </div>
+
+                    <!-- Tab Content Card -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div id="doc-content-TR" class="doc-panel space-y-3">
+                            <h3 class="font-display font-extrabold text-base sm:text-lg text-[#0F172A]">အလည်အပတ်ဗီဇာ (Single-Entry Tourist Visa TR — ရက် ၆၀)</h3>
+                            <ul class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 pt-2">
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ပတ်စ်ပို့ မူရင်း (အနည်းဆုံး သက်တမ်း ၆ လ ကျန်ရှိရမည်)</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ၆ လအတွင်း ရိုက်ကူးထားသော ဓာတ်ပုံ ၂ ပုံ (3.5 x 4.5 cm)</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> အနည်းဆုံး ဘတ် ၂၀,၀၀၀ ရှိကြောင်း ဘဏ်စာအုပ် အပ်ဒိတ်</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ဗီယင်ကျန်း ထိုင်းသံရုံး ရက်ချိန်းစလစ် (ကျွန်ုပ်တို့မှ စီစဉ်ပေးသည်)</li>
+                            </ul>
+                        </div>
+
+                        <div id="doc-content-NON_B" class="doc-panel hidden space-y-3">
+                            <h3 class="font-display font-extrabold text-base sm:text-lg text-[#0F172A]">အလုပ်ဗီဇာ (Non-Immigrant B — ကုမ္ပဏီဝန်ထမ်း / ကျောင်းဆရာ)</h3>
+                            <ul class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 pt-2">
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> WP3 အလုပ်လုပ်ခွင့် ခွင့်ပြုစာ (သို့မဟုတ်) MOE ပညာရေးဌာနစာ</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ထိုင်းကုမ္ပဏီ မှတ်ပုံတင် (DBD) နှင့် ရှယ်ယာဝင်စာရင်း</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> တရားဝင် အလုပ်ခန့်အပ်လွှာနှင့် သံရုံးသို့ လိပ်မူထားသောစာ</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ဘွဲ့လက်မှတ်နှင့် ရဲစခန်းထောက်ခံစာ (ကျောင်းဆရာများအတွက်)</li>
+                            </ul>
+                        </div>
+
+                        <div id="doc-content-NON_O" class="doc-panel hidden space-y-3">
+                            <h3 class="font-display font-extrabold text-base sm:text-lg text-[#0F172A]">မိသားစုဗီဇာ (Non-Immigrant O — ထိုင်းနိုင်ငံသား အိမ်ထောင်သည် / မှီခို)</h3>
+                            <ul class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 pt-2">
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> လက်ထပ်စာချုပ် မူရင်း/မိတ္တူ နှင့် Kor Ror 2 (အပ်ဒိတ်)</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ထိုင်းအိမ်ထောင်ဖက်၏ မှတ်ပုံတင်နှင့် အိမ်ထောင်စုစာရင်း (Tabien Baan)</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ဘဏ်စာရင်း အထောက်အထား (အိမ်ထောင်သည် ဘတ် ၄ သိန်း)</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ထိုင်းအိမ်ထောင်ဖက်မှ လက်မှတ်ရေးထိုးထားသော ဖိတ်ခေါ်စာ</li>
+                            </ul>
+                        </div>
+
+                        <div id="doc-content-NON_ED" class="doc-panel hidden space-y-3">
+                            <h3 class="font-display font-extrabold text-base sm:text-lg text-[#0F172A]">ကျောင်းသားဗီဇာ (Non-Immigrant ED — တက္ကသိုလ် / ဘာသာစကားကျောင်း)</h3>
+                            <ul class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 pt-2">
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ထိုင်းပညာရေးဝန်ကြီးဌာန (MOE) ၏ ကျောင်းတက်ခွင့် ခွင့်ပြုစာ</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ကျောင်းအပ်နှံပြီးကြောင်း ထောက်ခံစာနှင့် ကျောင်းမှတ်ပုံတင်မိတ္တူ</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ကျောင်းလခ ပေးသွင်းပြီးကြောင်း ပြေစာမူရင်း</li>
+                                <li class="flex items-center gap-2.5 bg-slate-50 p-3.5 rounded-xl"><i class="fa-solid fa-circle-check text-sky-600 shrink-0"></i> ပတ်စ်ပို့ မူရင်း (သက်တမ်း ၆ လအထက်) နှင့် ဓာတ်ပုံ ၂ ပုံ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversion-Focused Fast Booking CTA -->
+                <div class="bg-[#0F172A] text-white rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                    <div>
+                        <span class="text-xs font-extrabold text-[#38BDF8]">အမြန်ဆုံး ခုံနေရာ စစ်ဆေးရန်</span>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold mt-1">ယခုပဲ ခုံနေရာ ကြိုတင်ထိန်းသိမ်းလိုက်ပါ</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">သင့်ပတ်စ်ပို့ ဓာတ်ပုံပေးပို့ရုံဖြင့် စာရွက်စာတမ်း အခမဲ့ စစ်ဆေးပေးပြီး ခုံနေရာ အတည်ပြုပေးပါသည်။</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 w-full md:w-auto">
+                        <button onclick="openSeatModal('အမြန်လမ်းကြောင်း ဦးစားပေး ခုံနေရာ')" class="flex-1 md:flex-none px-6 py-3.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#0F172A] font-extrabold text-xs sm:text-sm transition">
+                            ခုံနေရာ ကြိုတင်ထိန်းသိမ်းမည်
+                        </button>
+                        <a href="https://web.facebook.com/people/MyoMin-LAOS-Vientiane-Thailand-Visa-Service/61551117325390/" target="_blank" rel="noopener"
+                            class="flex-1 md:flex-none px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs sm:text-sm text-center transition">
+                            <i class="fa-brands fa-facebook mr-1.5 text-[#38BDF8]"></i> Facebook စာမျက်နှာ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Option 3 Footer -->
+        <footer class="bg-slate-950 text-slate-400 text-xs py-8 border-t border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p>© ၂၀၂၆ မျိုးမင်း လာအို-ဗီယင်ကျန်း ထိုင်းဗီဇာ ဝန်ဆောင်မှု (MyoMin LAOS Vientiane Thailand Visa Service)</p>
+                <p>ဒီဇိုင်း ၃ - အမြန်လမ်းကြောင်းနှင့် မိုဘိုင်းလ်ဒီဇိုင်း</p>
+            </div>
+        </footer>
+
+        <!-- Option 3: Instant Seat Reservation Modal (၂၄ နာရီ ခုံနေရာ ကြိုတင်ထိန်းသိမ်းမှု) -->
+        <div id="seat-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative">
+                <button onclick="closeSeatModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600" aria-label="ပိတ်ရန်">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="text-xs font-extrabold text-sky-600">၂၄ နာရီ အခမဲ့ ခုံနေရာ ထိန်းသိမ်းခြင်း</span>
+                <h3 id="modal-trip-title" class="font-display text-lg sm:text-xl font-extrabold text-[#0F172A] mt-1">ခုံနေရာ ကြိုတင်ထိန်းသိမ်းမည်</h3>
+                <p class="text-xs text-slate-500 mt-1">စာရွက်စာတမ်း စစ်ဆေးနေစဉ်အတွင်း ကြိုတင်ငွေ ပေးသွင်းရန် မလိုဘဲ ခုံနေရာကို ၂၄ နာရီ ထိန်းသိမ်းပေးထားပါမည်။</p>
+
+                <form onsubmit="submitSeatModal(event)" class="space-y-3.5 mt-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">သင်၏ အမည်</label>
+                        <input type="text" required placeholder="အမည်အပြည့်အစုံ ထည့်သွင်းပါ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#38BDF8]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">လျှောက်ထားလိုသော ဗီဇာအမျိုးအစား</label>
+                        <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                            <option>အလည်အပတ်ဗီဇာ (Tourist Visa TR)</option>
+                            <option>အလုပ်ဗီဇာ (Non-B Work Visa)</option>
+                            <option>မိသားစုဗီဇာ (Non-O Marriage / Dependent)</option>
+                            <option>ကျောင်းသားဗီဇာ (Non-ED Student Visa)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / LINE ID / ဖုန်းနံပါတ်</label>
+                        <input type="text" required placeholder="+66 ... သို့မဟုတ် LINE ID" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#38BDF8]">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-[#38BDF8] font-extrabold text-xs sm:text-sm transition mt-2">
+                        ၂၄ နာရီ ခုံနေရာ ထိန်းသိမ်းမှု အတည်ပြုမည်
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: Layout Switcher, Burmese Calculators, Checklists & Modals
+         ===================================================================== -->
+    <script>
+        // Helper to convert Western digits to Myanmar digits
+        function toMyanmarDigits(numOrStr) {
+            const mmDigits = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+            return String(numOrStr).replace(/\d/g, d => mmDigits[d]);
+        }
+
+        // 1. Switch between the 3 distinct website design layouts
+        function switchLayout(optionNumber) {
+            document.querySelectorAll('.layout-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            const targetPanel = document.getElementById(`layout-${optionNumber}`);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+            }
+
+            const buttons = [1, 2, 3];
+            buttons.forEach(num => {
+                const btn = document.getElementById(`btn-opt-${num}`);
+                if (num === optionNumber) {
+                    btn.className = "switcher-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-white text-slate-950 shadow-sm";
+                    btn.setAttribute('aria-selected', 'true');
+                } else {
+                    btn.className = "switcher-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800/70";
+                    btn.setAttribute('aria-selected', 'false');
+                }
+            });
+
+            const badge = document.getElementById('active-badge');
+            if (badge) {
+                badge.textContent = `ဒီဇိုင်း ${toMyanmarDigits(optionNumber)} ပြသထားသည်`;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. Toast Notification Helper
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 4500);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast-notification');
+            toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+        function handleFormSubmit(e, title, msg) {
+            e.preventDefault();
+            e.target.reset();
+            calculateOpt1Quote();
+            showToast(title, msg);
+        }
+
+        // 3. Option 1: Live Quote Calculator & Scroll Helper
+        function calculateOpt1Quote() {
+            const visa = document.getElementById('opt1-visa-type').value;
+            const pkg = document.getElementById('opt1-package-type').value;
+            const pax = parseInt(document.getElementById('opt1-pax-count').value, 10) || 1;
+
+            const basePrices = {
+                'TR_VIP': 11500,
+                'TR_EMBASSY_ONLY': 4500,
+                'NON_O_VIP': 13500,
+                'NON_O_EMBASSY_ONLY': 6500,
+                'NON_B_VIP': 13500,
+                'NON_B_EMBASSY_ONLY': 6500,
+                'NON_ED_VIP': 12500,
+                'NON_ED_EMBASSY_ONLY': 5500
+            };
+
+            const unitPrice = basePrices[`${visa}_${pkg}`] || 11500;
+            const total = unitPrice * pax;
+            const formatted = toMyanmarDigits(total.toLocaleString('en-US'));
+
+            const priceEl = document.getElementById('opt1-est-price');
+            const noteEl = document.getElementById('opt1-est-note');
+            if (priceEl) {
+                priceEl.textContent = `${formatted} ဘတ် (THB)`;
+            }
+            if (noteEl) {
+                noteEl.textContent = pkg === 'VIP' ? 'VIP ကား + ဟိုတယ် + သံရုံးရက်ချိန်း အပါအဝင်' : 'ဗီယင်ကျန်း သံရုံးရက်ချိန်း + ဝန်ဆောင်ခ';
+            }
+        }
+
+        function scrollToForm(visaCode, visaLabel) {
+            const formEl = document.getElementById('opt1-quote-form');
+            const selectEl = document.getElementById('opt1-visa-type');
+            if (selectEl && visaCode) {
+                selectEl.value = visaCode;
+                calculateOpt1Quote();
+            }
+            if (formEl) {
+                formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast('ရွေးချယ်ပြီး- ' + visaLabel, 'အောက်ပါဖောင်တွင် သင်၏ ဆက်သွယ်ရန် အချက်အလက်ကို ဖြည့်သွင်းပေးပါ။');
+            }
+        }
+
+        // 4. Option 1: FAQ Accordion Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            const isHidden = content.classList.contains('hidden');
+
+            document.querySelectorAll('#opt1-accordion .faq-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('#opt1-accordion button i').forEach(ic => ic.classList.remove('rotate-180'));
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // 5. Option 2: Interactive Visa Package Calculator
+        const calcState = { visa: 'TR', transport: 'VIP_ALL' };
+        const calcDescriptions = {
+            'TR_VIP_ALL': {
+                timeline: '၃ ရက် / ၂ ည (ခန့်မှန်း ၁၁,၅၀၀ ဘတ်)',
+                badge: 'သံရုံးရက်ချိန်း + ဟိုတယ် အပါအဝင်',
+                summary: 'ဘန်ကောက်မှ VIP ဗန်ကား အသွားအပြန်၊ နယ်စပ်တံတား ဖြတ်ကျော်ကူညီမှု၊ ဗီယင်ကျန်း ဟိုတယ်၊ ထိုင်းသံရုံး TR ရက်ချိန်းနှင့် ပတ်စ်ပို့ ပြန်ထုတ်ပေးခြင်းတို့ ပါဝင်ပါသည်။ ပတ်စ်ပို့ (၆ လသက်တမ်း)၊ ဓာတ်ပုံ ၂ ပုံနှင့် ဘတ် ၂၀,၀၀၀ ဘဏ်စာအုပ် ယူဆောင်လာပါ။'
+            },
+            'TR_VIENTIANE_ONLY': {
+                timeline: 'ဗီယင်ကျန်းတွင် ၂ ရက် / ၁ ည (ခန့်မှန်း ၄,၅၀၀ ဘတ်)',
+                badge: 'သံရုံးရက်ချိန်း + မြေပြင်ကူညီမှု',
+                summary: 'ဗီယင်ကျန်းမြို့တွင် ကျွန်ုပ်တို့အဖွဲ့နှင့် ဆုံတွေ့ပါမည်။ ထိုင်းသံရုံး ရက်ချိန်းယူပေးခြင်း၊ လျှောက်လွှာဖြည့်ပေးခြင်း၊ နံနက်ပိုင်း သံရုံးတင်ပေးခြင်းနှင့် နောက်တစ်နေ့ ပတ်စ်ပို့ ပြန်ထုတ်ပေးခြင်းတို့ ပါဝင်ပါသည်။'
+            },
+            'NON_O_VIP_ALL': {
+                timeline: '၃ ရက် / ၂ ည (ခန့်မှန်း ၁၃,၅၀၀ ဘတ်)',
+                badge: 'Non-O စာရွက်စစ်ဆေးမှု + VIP ခရီးစဉ်',
+                summary: 'လက်ထပ်စာချုပ် (Kor Ror 2) နှင့် ဘဏ်စာရင်း အထောက်အထားများ ကြိုတင်စစ်ဆေးပေးခြင်း၊ VIP ဗန်ကား အသွားအပြန်၊ ဗီယင်ကျန်း ဟိုတယ်၊ နယ်စပ်ကူညီမှုနှင့် ထိုင်းသံရုံး တင်သွင်းခြင်းတို့ အစအဆုံး ပါဝင်ပါသည်။'
+            },
+            'NON_O_VIENTIANE_ONLY': {
+                timeline: 'ဗီယင်ကျန်းတွင် ၂ ရက် / ၁ ည (ခန့်မှန်း ၆,၅၀၀ ဘတ်)',
+                badge: 'Non-O သံရုံး အထူးဝန်ဆောင်မှု',
+                summary: 'ခရီးမထွက်ခင် LINE / WhatsApp မှ စာရွက်စာတမ်း အပြည့်အစုံ စစ်ဆေးပေးခြင်း၊ သံရုံးရက်ချိန်း အာမခံရယူပေးခြင်းနှင့် ဗီယင်ကျန်း သံရုံးတင်သည်အထိ ကူညီဆောင်ရွက်ပေးပါသည်။'
+            },
+            'NON_B_VIP_ALL': {
+                timeline: '၃ ရက် / ၂ ည (ခန့်မှန်း ၁၃,၅၀၀ ဘတ်)',
+                badge: 'ကုမ္ပဏီ / ကျောင်းဆရာ VIP ပက်ကေ့ချ်',
+                summary: 'WP3 / MOE စာရွက်စာတမ်းနှင့် ကုမ္ပဏီမှတ်ပုံတင်များ အသေးစိတ် စစ်ဆေးပေးခြင်း၊ ထိုင်းနိုင်ငံမှ VIP ကား အသွားအပြန်၊ ဗီယင်ကျန်း ဟိုတယ်နှင့် သံရုံးတင်သွင်းခြင်းတို့ အပြည့်အစုံ ပါဝင်ပါသည်။'
+            },
+            'NON_B_VIENTIANE_ONLY': {
+                timeline: 'ဗီယင်ကျန်းတွင် ၂ ရက် / ၁ ည (ခန့်မှန်း ၆,၅၀၀ ဘတ်)',
+                badge: 'Non-B အမြန် သံရုံးဝန်ဆောင်မှု',
+                summary: 'အူဒွန်ဌာနီ သို့မဟုတ် ဗီယင်ကျန်းသို့ လေယာဉ်ဖြင့် ကိုယ်တိုင်လာရောက်မည့် ကုမ္ပဏီဝန်ထမ်းများနှင့် ကျောင်းဆရာ/မများအတွက် သံရုံးရက်ချိန်းနှင့် စာရွက်စာတမ်း ဝန်ဆောင်မှု ဖြစ်ပါသည်။'
+            }
+        };
+
+        function updateCalculator(type, value) {
+            calcState[type] = value;
+
+            if (type === 'visa') {
+                document.querySelectorAll('.calc-visa-btn').forEach(btn => {
+                    if (btn.dataset.val === value) {
+                        btn.className = 'calc-visa-btn p-3 rounded-2xl border-2 border-[#0D9488] bg-teal-50/70 text-left transition';
+                    } else {
+                        btn.className = 'calc-visa-btn p-3 rounded-2xl border-2 border-slate-200 hover:border-teal-300 text-left transition';
+                    }
+                });
+            } else {
+                document.querySelectorAll('.calc-trans-btn').forEach(btn => {
+                    if (btn.dataset.val === value) {
+                        btn.className = 'calc-trans-btn p-3.5 rounded-2xl border-2 border-[#F97316] bg-orange-50/60 text-left transition';
+                    } else {
+                        btn.className = 'calc-trans-btn p-3.5 rounded-2xl border-2 border-slate-200 hover:border-orange-300 text-left transition';
+                    }
+                });
+            }
+
+            const key = `${calcState.visa}_${calcState.transport}`;
+            const data = calcDescriptions[key];
+            if (data) {
+                document.getElementById('calc-timeline').textContent = data.timeline;
+                document.getElementById('calc-badge').textContent = data.badge;
+                document.getElementById('calc-summary').textContent = data.summary;
+            }
+        }
+
+        // 6. Option 2: Interactive Checklist Counter & Progress Bar
+        function updateChecklistCount(checkbox) {
+            const card = checkbox.closest('.checklist-card');
+            if (checkbox.checked) {
+                card.classList.remove('border-slate-200', 'bg-white');
+                card.classList.add('border-[#0D9488]', 'bg-teal-50/40');
+            } else {
+                card.classList.add('border-slate-200', 'bg-white');
+                card.classList.remove('border-[#0D9488]', 'bg-teal-50/40');
+            }
+
+            const all = document.querySelectorAll('#interactive-checklist-grid input[type="checkbox"]');
+            const checked = document.querySelectorAll('#interactive-checklist-grid input[type="checkbox"]:checked');
+            const pct = Math.round((checked.length / all.length) * 100);
+
+            const progressEl = document.getElementById('checklist-progress-text');
+            const barEl = document.getElementById('checklist-progress-bar');
+
+            progressEl.textContent = `${toMyanmarDigits(checked.length)} / ${toMyanmarDigits(all.length)} ခု အဆင်သင့်ဖြစ်ပြီ (${toMyanmarDigits(pct)}%)`;
+            if (barEl) {
+                barEl.style.width = `${pct}%`;
+            }
+
+            if (checked.length === all.length) {
+                showToast('စာရွက်စာတမ်း ၁၀၀% အဆင်သင့်ဖြစ်ပါပြီ', 'လိုအပ်သော စာရွက်စာတမ်း ၆ မျိုးလုံး ပြည့်စုံပြီဖြစ်၍ ဗီယင်ကျန်း ခရီးစဉ် ဘွတ်ကင်တင်နိုင်ပါပြီ။');
+            }
+        }
+
+        // 7. Option 3: Document Requirement Tabs
+        function switchDocTab(tabKey) {
+            document.querySelectorAll('.doc-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(`doc-content-${tabKey}`).classList.remove('hidden');
+
+            document.querySelectorAll('.doc-tab-btn').forEach(btn => {
+                btn.className = 'doc-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 hover:bg-slate-200 transition';
+            });
+            const activeBtn = document.getElementById(`doc-tab-${tabKey}`);
+            activeBtn.className = 'doc-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0F172A] text-[#38BDF8] shadow transition';
+        }
+
+        // 8. Option 3: Seat Reservation Modal
+        function openSeatModal(tripLabel) {
+            document.getElementById('modal-trip-title').textContent = tripLabel;
+            document.getElementById('seat-modal').classList.remove('hidden');
+        }
+
+        function closeSeatModal() {
+            document.getElementById('seat-modal').classList.add('hidden');
+        }
+
+        function submitSeatModal(e) {
+            e.preventDefault();
+            e.target.reset();
+            closeSeatModal();
+            showToast('ခုံနေရာကို ၂၄ နာရီ ကြိုတင်ထိန်းသိမ်းပေးလိုက်ပါပြီ', 'ကျွန်ုပ်တို့၏ ဗီယင်ကျန်း ခရီးစဉ်တာဝန်ခံမှ သံရုံးရက်ချိန်း အတည်ပြုရန် မကြာမီ ဆက်သွယ်ပေးပါမည်။');
+        }
+
+        // 9. Option 3: Live Countdown Ticker in Burmese Digits
+        let totalSeconds = (2 * 86400) + (14 * 3600) + (38 * 60) + 45;
+        setInterval(() => {
+            if (totalSeconds > 0) totalSeconds--;
+            const d = Math.floor(totalSeconds / 86400);
+            const h = Math.floor((totalSeconds % 86400) / 3600);
+            const m = Math.floor((totalSeconds % 3600) / 60);
+            const s = totalSeconds % 60;
+            const el = document.getElementById('live-countdown');
+            if (el) {
+                const str = `${String(d).padStart(2, '0')} ရက် : ${String(h).padStart(2, '0')} နာရီ : ${String(m).padStart(2, '0')} မိနစ် : ${String(s).padStart(2, '0')} စက္ကန့်`;
+                el.textContent = toMyanmarDigits(str);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
