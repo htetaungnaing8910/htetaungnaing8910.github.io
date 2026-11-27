@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026–2028 Multi-Layer Personal, Creator &amp; Work Calendar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Habit mini-button micro-interaction */
+    .habit-chip {
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+    .habit-chip:active {
+      transform: scale(0.86);
+    }
+  </style>
+</head>
+<body class="bg-slate-100/80 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ======================================================================= -->
+  <!-- ULTRA-COMPACT STICKY TOP NAVIGATION & LAYER BAR                         -->
+  <!-- ======================================================================= -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-1.5">
+      <!-- Row 1: Brand + Live Today Clock + Month Nav + Quick Screen-Record Presets + Backup -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        
+        <!-- Left: Brand & Live Date/Time Pill -->
+        <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-extrabold text-xs flex items-center justify-center shadow-xs">
+              26·28
+            </span>
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">
+              Creator &amp; Life OS
+            </h1>
+          </div>
+
+          <!-- Live Clock & Today Jump Button -->
+          <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+            </span>
+            <span id="live-clock-text" class="text-[11px] font-semibold text-emerald-950 whitespace-nowrap">
+              Loading live date...
+            </span>
+            <button
+              id="btn-jump-today"
+              type="button"
+              class="ml-1 px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold uppercase tracking-wider transition cursor-pointer"
+              title="Jump to Today"
+            >
+              Today
+            </button>
+          </div>
+        </div>
+
+        <!-- Center: Month Stepper (Nov 2026 - Dec 2028) -->
+        <div class="flex items-center bg-slate-100 px-1 py-0.5 rounded-lg border border-slate-200">
+          <button
+            id="prev-month"
+            type="button"
+            aria-label="Previous Month"
+            class="p-1.5 rounded-md hover:bg-white hover:shadow-xs text-slate-700 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <select
+            id="month-year-select"
+            aria-label="Select Month and Year"
+            class="bg-transparent font-bold text-xs sm:text-sm text-slate-900 px-2.5 py-1 rounded-md focus:outline-none cursor-pointer"
+          >
+            <!-- Populated dynamically with Nov 2026 - Dec 2028 -->
+          </select>
+
+          <button
+            id="next-month"
+            type="button"
+            aria-label="Next Month"
+            class="p-1.5 rounded-md hover:bg-white hover:shadow-xs text-slate-700 disabled:opacity-35 disabled:pointer-events-none transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right: Client Screen-Record Presets & Data Backup -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px] font-semibold">
+            <button
+              type="button"
+              data-preset="all"
+              class="px-2 py-1 rounded-md hover:bg-white text-slate-700 transition cursor-pointer"
+              title="Turn ON all calendars & overlays"
+            >
+              All Layers
+            </button>
+            <button
+              type="button"
+              data-preset="client"
+              class="px-2 py-1 rounded-md bg-blue-600 text-white shadow-xs hover:bg-blue-700 transition cursor-pointer flex items-center gap-1"
+              title="Screen Record Mode: Hides University (MCU) & Personal Habits; keeps Work (Hourglass Enterprise) + Social Media + Holidays"
+            >
+              <span>🎥</span> Client Mode
+            </button>
+            <button
+              type="button"
+              data-preset="mcu"
+              class="px-2 py-1 rounded-md hover:bg-white text-slate-700 transition cursor-pointer"
+              title="Focus on University (MCU) + Holidays"
+            >
+              🎓 MCU Focus
+            </button>
+          </div>
+
+          <button
+            id="toggle-layer-bar"
+            type="button"
+            class="px-2 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-700 transition cursor-pointer"
+            title="Collapse or expand layer switches"
+          >
+            Layers ▾
+          </button>
+
+          <!-- JSON Export / Import -->
+          <div class="hidden sm:flex items-center gap-1">
+            <button
+              id="btn-export-json"
+              type="button"
+              class="px-2 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-600 transition cursor-pointer"
+              title="Download JSON backup"
+            >
+              Export
+            </button>
+            <label
+              class="px-2 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-600 transition cursor-pointer"
+              title="Restore from JSON backup"
+            >
+              Import
+              <input type="file" id="input-import-json" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Compact Toggleable Calendar Layer Switches (All independent On/Off) -->
+      <div id="layer-switches-bar" class="mt-1.5 pt-1.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+        <!-- Personal / Work / Academic Tabs -->
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-WORK" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-blue-200 bg-blue-50/60 text-blue-800 peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600">
+            💼 Work (Hourglass)
+          </span>
+        </label>
+
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-MCU" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-purple-200 bg-purple-50/60 text-purple-800 peer-checked:bg-purple-600 peer-checked:text-white peer-checked:border-purple-600">
+            🎓 University (MCU)
+          </span>
+        </label>
+
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-FREELANCE" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-teal-200 bg-teal-50/60 text-teal-800 peer-checked:bg-teal-600 peer-checked:text-white peer-checked:border-teal-600">
+            🚀 Freelance
+          </span>
+        </label>
+
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-SOCIAL" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-pink-200 bg-pink-50/60 text-pink-800 peer-checked:bg-pink-600 peer-checked:text-white peer-checked:border-pink-600">
+            📱 Social Media
+          </span>
+        </label>
+
+        <span class="h-4 w-px bg-slate-200 mx-0.5"></span>
+
+        <!-- Country, Buddhist, Cultural & Lunar Overlays -->
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-MM" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-amber-200 bg-amber-50/60 text-amber-800 peer-checked:bg-amber-500 peer-checked:text-white peer-checked:border-amber-500">
+            MM Holidays
+          </span>
+        </label>
+
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-TH" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-indigo-200 bg-indigo-50/60 text-indigo-800 peer-checked:bg-indigo-600 peer-checked:text-white peer-checked:border-indigo-600">
+            TH Holidays
+          </span>
+        </label>
+
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-US" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-rose-200 bg-rose-50/60 text-rose-800 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600">
+            US Holidays
+          </span>
+        </label>
+
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-BUDDHIST" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-yellow-300 bg-yellow-50/70 text-yellow-900 peer-checked:bg-yellow-500 peer-checked:text-slate-950 peer-checked:border-yellow-500">
+            ☸️ Wan Phra
+          </span>
+        </label>
+
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-CULTURAL" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-red-200 bg-red-50/70 text-red-800 peer-checked:bg-red-600 peer-checked:text-white peer-checked:border-red-600">
+            🧧 CNY &amp; Diwali
+          </span>
+        </label>
+
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-MOON" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-slate-300 bg-slate-100 text-slate-700 peer-checked:bg-slate-800 peer-checked:text-white peer-checked:border-slate-800">
+            🌕 Moon
+          </span>
+        </label>
+
+        <span class="h-4 w-px bg-slate-200 mx-0.5"></span>
+
+        <!-- Personal Journal & Mini Habit Checklist Toggles -->
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-JOURNAL" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-sky-200 bg-sky-50/70 text-sky-800 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900">
+            📓 Journal
+          </span>
+        </label>
+
+        <label class="cursor-pointer select-none">
+          <input type="checkbox" id="filter-HABITS" checked class="peer sr-only" />
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border transition
+            border-emerald-200 bg-emerald-50/70 text-emerald-800 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600">
+            ✅ Mini Checklist
+          </span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN SPACIOUS WORKSPACE                                                 -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-2 sm:px-4 py-3">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- =================================================================== -->
+      <!-- LEFT / PRIMARY: SPACIOUS 7-COLUMN CALENDAR GRID (8.5 / 12 cols)     -->
+      <!-- =================================================================== -->
+      <section class="xl:col-span-8 2xl:col-span-9 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <!-- Compact Month Title Strip -->
+        <div class="px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+          <div class="flex items-baseline gap-3">
+            <h2 id="active-month-title" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+              November 2026
+            </h2>
+            <span id="active-month-range-tag" class="text-[11px] font-medium text-slate-500">
+              Click any date cell to journal, schedule tasks, or tick habits
+            </span>
+          </div>
+
+          <!-- Journal Ink Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+            <span class="inline-flex items-center gap-1 text-blue-600" title="Future Plan">
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span> Plan (Future)
+            </span>
+            <span class="inline-flex items-center gap-1 text-gray-900" title="Happened / Completed">
+              <span class="w-2 h-2 rounded-full bg-gray-900"></span> Made It (Black)
+            </span>
+            <span class="inline-flex items-center gap-1 text-green-600" title="Left Behind / Didn't Happen">
+              <span class="w-2 h-2 rounded-full bg-green-600"></span> Didn't Happen (Green)
+            </span>
+          </div>
+        </div>
+
+        <!-- Weekday Header Row (Monday-First; BOTH Sat and Sun in RED) -->
+        <div class="grid grid-cols-7 bg-slate-50 border-b border-slate-200 text-center py-2 text-xs font-extrabold uppercase tracking-wider text-slate-600">
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div class="text-rose-600 bg-rose-50/60">Sat</div>
+          <div class="text-rose-600 bg-rose-50/60">Sun</div>
+        </div>
+
+        <!-- Spacious 7-Column Calendar Grid -->
+        <div id="calendar-grid" class="grid grid-cols-7 divide-x divide-y divide-slate-200/80 bg-white">
+          <!-- Cells dynamically injected -->
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- RIGHT SIDEBAR: DAY INSPECTOR, JOURNALING, TASKS & HABITS            -->
+      <!-- =================================================================== -->
+      <aside class="xl:col-span-4 2xl:col-span-3 space-y-4">
+
+        <!-- Selected Date Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4">
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                  Day Inspector
+                </span>
+                <span id="selected-today-pill" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">
+                  TODAY
+                </span>
+              </div>
+              <h3 id="selected-date-heading" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+                Friday, November 27, 2026
+              </h3>
+            </div>
+            <span id="selected-moon-badge" class="hidden items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+            </span>
+          </div>
+
+          <!-- 1. MINI DAILY CHECKLIST (8 Habits with Full Labels) -->
+          <div class="mt-3.5">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                Daily Routine Checklist
+              </h4>
+              <span id="habit-progress-badge" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                0 / 8 done
+              </span>
+            </div>
+            <div id="inspector-habits-grid" class="grid grid-cols-4 gap-1.5">
+              <!-- 8 habit toggle buttons rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- 2. COLOR-CODED JOURNALING SYSTEM -->
+          <div class="mt-4 pt-3.5 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-1.5">
+              <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                Color-Coded Journal
+              </h4>
+              <span class="text-[10px] text-slate-400 font-medium">Overwrite status anytime</span>
+            </div>
+
+            <!-- Journal Color Rules Guide -->
+            <div class="grid grid-cols-3 gap-1 mb-2.5 text-[10px] font-semibold">
+              <div class="px-2 py-1 rounded bg-blue-50 text-blue-700 border border-blue-200 text-center">
+                🔵 Blue = Plan
+              </div>
+              <div class="px-2 py-1 rounded bg-gray-100 text-gray-900 border border-gray-300 text-center">
+                ⚫ Black = Made It
+              </div>
+              <div class="px-2 py-1 rounded bg-green-50 text-green-700 border border-green-200 text-center">
+                🟢 Green = Missed
+              </div>
+            </div>
+
+            <!-- Existing Journal Entries for Selected Date -->
+            <div id="selected-journal-list" class="space-y-2 mb-3">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Add Journal Entry Form -->
+            <form id="journal-form" class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2">
+              <textarea
+                id="journal-text"
+                rows="2"
+                required
+                maxlength="240"
+                placeholder="Write a future plan (Blue) or reflection (Black)..."
+                class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/30 resize-none"
+              ></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <select
+                  id="journal-status"
+                  aria-label="Journal Ink Color"
+                  class="px-2 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg focus:outline-none cursor-pointer"
+                >
+                  <option value="plan">🔵 Plan (Blue - Future)</option>
+                  <option value="happened">⚫ Happened / Made It (Black)</option>
+                  <option value="missed">🟢 Didn't Happen (Green)</option>
+                </select>
+                <button
+                  type="submit"
+                  class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  + Add Note
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 3. MULTI-CALENDAR TASKS (Work: Hourglass Enterprise, University: MCU, Freelance) -->
+          <div class="mt-4 pt-3.5 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                Work · University · Freelance
+              </h4>
+              <span id="tasks-count-badge" class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
+                0 items
+              </span>
+            </div>
+
+            <div id="selected-tasks-list" class="space-y-2 mb-3">
+              <!-- Custom calendar tasks rendered dynamically -->
+            </div>
+
+            <form id="task-form" class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2">
+              <div class="grid grid-cols-2 gap-1.5">
+                <select
+                  id="task-calendar"
+                  aria-label="Target Calendar"
+                  class="px-2 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg focus:outline-none cursor-pointer"
+                >
+                  <option value="WORK">💼 Work (Hourglass Ent.)</option>
+                  <option value="MCU">🎓 University (MCU)</option>
+                  <option value="FREELANCE">🚀 Freelance</option>
+                </select>
+                <input
+                  type="time"
+                  id="task-time"
+                  aria-label="Task Time"
+                  class="px-2 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none"
+                />
+              </div>
+
+              <div class="flex gap-1.5">
+                <input
+                  type="text"
+                  id="task-title"
+                  required
+                  maxlength="80"
+                  placeholder="e.g., MCU Assignment 2, Client Ad Campaign..."
+                  class="flex-1 px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-800/20"
+                />
+                <button
+                  type="submit"
+                  class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer shrink-0"
+                >
+                  Add
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 4. HOLIDAYS, WAN PHRA, CNY/DIWALI & SOCIAL MEDIA DAYS ON SELECTED DATE -->
+          <div class="mt-4 pt-3.5 border-t border-slate-100">
+            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+              Holidays, Wan Phra &amp; Social Media Days
+            </h4>
+            <div id="selected-observances-list" class="space-y-1.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Digest Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4">
+          <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+            <h3 id="summary-heading" class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+              Month Highlights
+            </h3>
+            <span id="summary-count" class="text-[11px] font-semibold text-slate-500">
+              0 items
+            </span>
+          </div>
+          <div id="month-summary-list" class="mt-2.5 space-y-1.5 max-h-72 overflow-y-auto pr-1">
+            <!-- Chronological digest -->
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Toast Banner -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-4 right-4 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2"
+  >
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. DATE RANGE CONFIGURATION: NOVEMBER 2026 – DECEMBER 2028 (26 MONTHS)
+     * ============================================================================
+     */
+    const MONTHS_TIMELINE = [];
+    // Nov 2026 & Dec 2026
+    MONTHS_TIMELINE.push({ year: 2026, month: 10 }); // Nov 2026
+    MONTHS_TIMELINE.push({ year: 2026, month: 11 }); // Dec 2026
+    // All 12 months of 2027 & 2028
+    for (const y of [2027, 2028]) {
+      for (let m = 0; m < 12; m++) {
+        MONTHS_TIMELINE.push({ year: y, month: m });
+      }
+    }
+
+    const MONTH_NAMES = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    const MONTH_SHORT = [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+    ];
+    const WEEKDAY_NAMES = [
+      "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
+    ];
+
+    /**
+     * ============================================================================
+     * 2. MINI DAILY HABIT CHECKLIST DEFINITIONS (8 EXACT ITEMS)
+     * ============================================================================
+     */
+    const DAILY_HABITS = [
+      { id: "bath",       label: "Bath",       icon: "🛁" },
+      { id: "loo",        label: "Loo",        icon: "🚽" },
+      { id: "hydrate",    label: "Hydrate",    icon: "💧" },
+      { id: "washcloth",  label: "Wash Cloth", icon: "🧺" },
+      { id: "workout",    label: "Workout",    icon: "💪" },
+      { id: "vegetables", label: "Vegetables", icon: "🥦" },
+      { id: "hangout",    label: "Hangout",    icon: "🥂" },
+      { id: "beer",       label: "Beer",       icon: "🍺" }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. MULTI-YEAR HOLIDAYS DATASET (MM, TH, US) — NOV 2026 TO DEC 2028
+     * ============================================================================
+     */
+    const HOLIDAYS_DATA = {
+      // --- Nov & Dec 2026 ---
+      "2026-11-11": [{ country: "US", name: "Veterans Day" }],
+      "2026-11-24": [{ country: "MM", name: "Full Moon Day of Tazaungmone" }],
+      "2026-11-26": [{ country: "US", name: "Thanksgiving Day" }],
+      "2026-12-04": [{ country: "MM", name: "National Day" }],
+      "2026-12-05": [{ country: "TH", name: "King Bhumibol's Birthday / Father's Day" }],
+      "2026-12-07": [{ country: "TH", name: "Father's Day Substitution" }],
+      "2026-12-10": [{ country: "TH", name: "Constitution Day" }],
+      "2026-12-25": [
+        { country: "MM", name: "Christmas Day" },
+        { country: "US", name: "Christmas Day" }
+      ],
+      "2026-12-31": [{ country: "TH", name: "New Year's Eve" }],
+
+      // --- 2027 ---
+      "2027-01-01": [
+        { country: "MM", name: "New Year's Day" },
+        { country: "TH", name: "New Year's Day" },
+        { country: "US", name: "New Year's Day" }
+      ],
+      "2027-01-04": [{ country: "MM", name: "Independence Day" }],
+      "2027-01-08": [{ country: "MM", name: "Kayin New Year" }],
+      "2027-01-18": [{ country: "US", name: "Martin Luther King Jr. Day" }],
+      "2027-02-12": [{ country: "MM", name: "Union Day" }],
+      "2027-02-15": [{ country: "US", name: "Presidents' Day" }],
+      "2027-02-21": [{ country: "TH", name: "Makha Bucha Day" }],
+      "2027-02-22": [{ country: "TH", name: "Makha Bucha Substitution" }],
+      "2027-03-02": [{ country: "MM", name: "Peasants' Day" }],
+      "2027-03-22": [{ country: "MM", name: "Full Moon Day of Tabaung" }],
+      "2027-03-27": [{ country: "MM", name: "Armed Forces Day" }],
+      "2027-04-06": [{ country: "TH", name: "Chakri Memorial Day" }],
+      "2027-04-13": [
+        { country: "TH", name: "Songkran Festival" },
+        { country: "MM", name: "Thingyan Water Festival" }
+      ],
+      "2027-04-14": [
+        { country: "TH", name: "Songkran Festival" },
+        { country: "MM", name: "Thingyan Water Festival" }
+      ],
+      "2027-04-15": [
+        { country: "TH", name: "Songkran Festival" },
+        { country: "MM", name: "Thingyan Water Festival" }
+      ],
+      "2027-04-16": [{ country: "MM", name: "Thingyan Water Festival" }],
+      "2027-04-17": [{ country: "MM", name: "Myanmar New Year" }],
+      "2027-05-01": [
+        { country: "MM", name: "Labour Day" },
+        { country: "TH", name: "National Labour Day" }
+      ],
+      "2027-05-04": [{ country: "TH", name: "Coronation Day" }],
+      "2027-05-20": [
+        { country: "MM", name: "Full Moon Day of Kasong" },
+        { country: "TH", name: "Visakha Bucha Day" }
+      ],
+      "2027-05-31": [{ country: "US", name: "Memorial Day" }],
+      "2027-06-03": [{ country: "TH", name: "Queen Suthida's Birthday" }],
+      "2027-06-18": [{ country: "US", name: "Juneteenth Observed" }],
+      "2027-06-19": [{ country: "US", name: "Juneteenth" }],
+      "2027-07-04": [{ country: "US", name: "Independence Day" }],
+      "2027-07-05": [{ country: "US", name: "Independence Day Observed" }],
+      "2027-07-18": [
+        { country: "MM", name: "Full Moon Day of Waso" },
+        { country: "TH", name: "Asarnha Bucha Day" }
+      ],
+      "2027-07-19": [
+        { country: "MM", name: "Martyrs' Day" },
+        { country: "TH", name: "Buddhist Lent (Khao Phansa)" }
+      ],
+      "2027-07-28": [{ country: "TH", name: "King Vajiralongkorn's Birthday" }],
+      "2027-08-12": [{ country: "TH", name: "Queen Mother's Birthday / Mother's Day" }],
+      "2027-09-06": [{ country: "US", name: "Labor Day" }],
+      "2027-10-11": [{ country: "US", name: "Columbus / Indigenous Peoples' Day" }],
+      "2027-10-13": [{ country: "TH", name: "King Bhumibol Memorial Day" }],
+      "2027-10-14": [{ country: "MM", name: "Thadingyut Festival" }],
+      "2027-10-15": [{ country: "MM", name: "Full Moon Day of Thadingyut" }],
+      "2027-10-16": [{ country: "MM", name: "Thadingyut Festival" }],
+      "2027-10-23": [{ country: "TH", name: "Chulalongkorn Day" }],
+      "2027-10-25": [{ country: "TH", name: "Chulalongkorn Day Substitution" }],
+      "2027-11-11": [{ country: "US", name: "Veterans Day" }],
+      "2027-11-12": [{ country: "MM", name: "Tazaungmone Festival" }],
+      "2027-11-13": [{ country: "MM", name: "Full Moon Day of Tazaungmone" }],
+      "2027-11-25": [
+        { country: "MM", name: "National Day" },
+        { country: "US", name: "Thanksgiving Day" }
+      ],
+      "2027-12-05": [{ country: "TH", name: "King Bhumibol's Birthday / Father's Day" }],
+      "2027-12-06": [{ country: "TH", name: "Father's Day Substitution" }],
+      "2027-12-10": [{ country: "TH", name: "Constitution Day" }],
+      "2027-12-24": [{ country: "US", name: "Christmas Day Observed" }],
+      "2027-12-25": [
+        { country: "MM", name: "Christmas Day" },
+        { country: "US", name: "Christmas Day" }
+      ],
+      "2027-12-28": [{ country: "MM", name: "Kayin New Year" }],
+      "2027-12-31": [
+        { country: "TH", name: "New Year's Eve" },
+        { country: "US", name: "New Year's Day 2028 Observed" }
+      ],
+
+      // --- 2028 ---
+      "2028-01-01": [
+        { country: "MM", name: "New Year's Day" },
+        { country: "TH", name: "New Year's Day" },
+        { country: "US", name: "New Year's Day" }
+      ],
+      "2028-01-03": [{ country: "TH", name: "New Year's Substitution" }],
+      "2028-01-04": [{ country: "MM", name: "Independence Day" }],
+      "2028-01-17": [{ country: "US", name: "Martin Luther King Jr. Day" }],
+      "2028-02-10": [{ country: "TH", name: "Makha Bucha Day" }],
+      "2028-02-12": [{ country: "MM", name: "Union Day" }],
+      "2028-02-21": [{ country: "US", name: "Presidents' Day" }],
+      "2028-03-02": [{ country: "MM", name: "Peasants' Day" }],
+      "2028-03-10": [{ country: "MM", name: "Full Moon Day of Tabaung" }],
+      "2028-03-27": [{ country: "MM", name: "Armed Forces Day" }],
+      "2028-04-06": [{ country: "TH", name: "Chakri Memorial Day" }],
+      "2028-04-13": [
+        { country: "TH", name: "Songkran Festival" },
+        { country: "MM", name: "Thingyan Water Festival" }
+      ],
+      "2028-04-14": [
+        { country: "TH", name: "Songkran Festival" },
+        { country: "MM", name: "Thingyan Water Festival" }
+      ],
+      "2028-04-15": [
+        { country: "TH", name: "Songkran Festival" },
+        { country: "MM", name: "Thingyan Water Festival" }
+      ],
+      "2028-04-16": [{ country: "MM", name: "Thingyan Water Festival" }],
+      "2028-04-17": [
+        { country: "MM", name: "Myanmar New Year" },
+        { country: "TH", name: "Songkran Substitution" }
+      ],
+      "2028-05-01": [
+        { country: "MM", name: "Labour Day" },
+        { country: "TH", name: "National Labour Day" }
+      ],
+      "2028-05-04": [{ country: "TH", name: "Coronation Day" }],
+      "2028-05-08": [
+        { country: "MM", name: "Full Moon Day of Kasong" },
+        { country: "TH", name: "Visakha Bucha Day" }
+      ],
+      "2028-05-29": [{ country: "US", name: "Memorial Day" }],
+      "2028-06-03": [{ country: "TH", name: "Queen Suthida's Birthday" }],
+      "2028-06-05": [{ country: "TH", name: "Queen's Birthday Substitution" }],
+      "2028-06-19": [{ country: "US", name: "Juneteenth" }],
+      "2028-07-04": [{ country: "US", name: "Independence Day" }],
+      "2028-07-06": [
+        { country: "MM", name: "Full Moon Day of Waso" },
+        { country: "TH", name: "Asarnha Bucha Day" }
+      ],
+      "2028-07-07": [{ country: "TH", name: "Buddhist Lent (Khao Phansa)" }],
+      "2028-07-19": [{ country: "MM", name: "Martyrs' Day" }],
+      "2028-07-28": [{ country: "TH", name: "King Vajiralongkorn's Birthday" }],
+      "2028-08-12": [{ country: "TH", name: "Queen Mother's Birthday / Mother's Day" }],
+      "2028-08-14": [{ country: "TH", name: "Mother's Day Substitution" }],
+      "2028-09-04": [{ country: "US", name: "Labor Day" }],
+      "2028-10-02": [{ country: "MM", name: "Thadingyut Festival" }],
+      "2028-10-03": [{ country: "MM", name: "Full Moon Day of Thadingyut" }],
+      "2028-10-04": [{ country: "MM", name: "Thadingyut Festival" }],
+      "2028-10-09": [{ country: "US", name: "Columbus / Indigenous Peoples' Day" }],
+      "2028-10-13": [{ country: "TH", name: "King Bhumibol Memorial Day" }],
+      "2028-10-23": [{ country: "TH", name: "Chulalongkorn Day" }],
+      "2028-11-01": [{ country: "MM", name: "Full Moon Day of Tazaungmone" }],
+      "2028-11-10": [{ country: "US", name: "Veterans Day Observed" }],
+      "2028-11-11": [{ country: "US", name: "Veterans Day" }],
+      "2028-11-12": [{ country: "MM", name: "National Day" }],
+      "2028-11-23": [{ country: "US", name: "Thanksgiving Day" }],
+      "2028-12-05": [{ country: "TH", name: "King Bhumibol's Birthday / Father's Day" }],
+      "2028-12-10": [{ country: "TH", name: "Constitution Day" }],
+      "2028-12-11": [{ country: "TH", name: "Constitution Day Substitution" }],
+      "2028-12-16": [{ country: "MM", name: "Kayin New Year" }],
+      "2028-12-25": [
+        { country: "MM", name: "Christmas Day" },
+        { country: "US", name: "Christmas Day" }
+      ],
+      "2028-12-31": [{ country: "TH", name: "New Year's Eve" }]
+    };
+
+    /**
+     * ============================================================================
+     * 4. CHINESE NEW YEAR & DIWALI DATES (NOV 2026 – DEC 2028)
+     * ============================================================================
+     */
+    const CULTURAL_HOLIDAYS = {
+      "2026-11-08": { name: "Diwali (Festival of Lights)", icon: "🪔" },
+      "2027-02-06": { name: "Chinese New Year (Year of the Goat)", icon: "🧧" },
+      "2027-02-20": { name: "Chinese Lantern Festival", icon: "🏮" },
+      "2027-10-29": { name: "Diwali (Festival of Lights)", icon: "🪔" },
+      "2028-01-26": { name: "Chinese New Year (Year of the Monkey)", icon: "🧧" },
+      "2028-02-09": { name: "Chinese Lantern Festival", icon: "🏮" },
+      "2028-10-17": { name: "Diwali (Festival of Lights)", icon: "🪔" }
+    };
+
+    /**
+     * ============================================================================
+     * 5. THAI BUDDHIST HOLY DAYS (WAN PHRA / วันพระ) — NOV 2026 – DEC 2028
+     * ============================================================================
+     */
+    const BUDDHIST_HOLIDAYS = {
+      // Nov - Dec 2026
+      "2026-11-02": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๑๑" },
+      "2026-11-09": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๑๑" },
+      "2026-11-17": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๑๒" },
+      "2026-11-24": { title: "Loy Krathong / Wan Phra", thai: "วันลอยกระทง (ขึ้น ๑๕ ค่ำ เดือน ๑๒)", major: true },
+      "2026-12-02": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๑๒" },
+      "2026-12-08": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๑๒" },
+      "2026-12-16": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๑" },
+      "2026-12-23": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๑" },
+
+      // 2027
+      "2027-01-01": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๑" },
+      "2027-01-07": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๑" },
+      "2027-01-15": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๒" },
+      "2027-01-22": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๒" },
+      "2027-01-30": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๒" },
+      "2027-02-06": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๒" },
+      "2027-02-14": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๓" },
+      "2027-02-21": { title: "Makha Bucha Day (Wan Phra)", thai: "วันมาฆบูชา (ขึ้น ๑๕ ค่ำ เดือน ๓)", major: true },
+      "2027-03-01": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๓" },
+      "2027-03-07": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๓" },
+      "2027-03-15": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๔" },
+      "2027-03-22": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๔" },
+      "2027-03-30": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๔" },
+      "2027-04-06": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๔" },
+      "2027-04-14": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๕" },
+      "2027-04-21": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๕" },
+      "2027-04-29": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๕" },
+      "2027-05-05": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๕" },
+      "2027-05-13": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๖" },
+      "2027-05-20": { title: "Visakha Bucha Day (Wan Phra)", thai: "วันวิสาขบูชา (ขึ้น ๑๕ ค่ำ เดือน ๖)", major: true },
+      "2027-05-28": { title: "Atthami Bucha / Wan Phra", thai: "วันอัฏฐมีบูชา (แรม ๘ ค่ำ เดือน ๖)", major: true },
+      "2027-06-04": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๖" },
+      "2027-06-12": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๗" },
+      "2027-06-19": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๗" },
+      "2027-06-27": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๗" },
+      "2027-07-03": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๗" },
+      "2027-07-11": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๘" },
+      "2027-07-18": { title: "Asarnha Bucha Day (Wan Phra)", thai: "วันอาสาฬหบูชา (ขึ้น ๑๕ ค่ำ เดือน ๘)", major: true },
+      "2027-07-19": { title: "Khao Phansa (Buddhist Lent)", thai: "วันเข้าพรรษา (แรม ๑ ค่ำ เดือน ๘)", major: true },
+      "2027-07-26": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๘" },
+      "2027-08-02": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๘" },
+      "2027-08-10": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๙" },
+      "2027-08-17": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๙" },
+      "2027-08-25": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๙" },
+      "2027-08-31": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๙" },
+      "2027-09-08": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๑๐" },
+      "2027-09-15": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๑๐" },
+      "2027-09-23": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๑๐" },
+      "2027-09-30": { title: "Sart Thai / Wan Phra", thai: "วันสารทไทย (แรม ๑๕ ค่ำ เดือน ๑๐)", major: true },
+      "2027-10-08": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๑๑" },
+      "2027-10-15": { title: "Ok Phansa Day (Wan Phra)", thai: "วันออกพรรษา (ขึ้น ๑๕ ค่ำ เดือน ๑๑)", major: true },
+      "2027-10-16": { title: "Tak Bat Devo", thai: "วันตักบาตรเทโว (แรม ๑ ค่ำ เดือน ๑๑)", major: true },
+      "2027-10-23": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๑๑" },
+      "2027-10-29": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๑๑" },
+      "2027-11-06": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๑๒" },
+      "2027-11-13": { title: "Loy Krathong / Wan Phra", thai: "วันลอยกระทง (ขึ้น ๑๕ ค่ำ เดือน ๑๒)", major: true },
+      "2027-11-21": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๑๒" },
+      "2027-11-28": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๑๒" },
+      "2027-12-06": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๑" },
+      "2027-12-13": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๑" },
+      "2027-12-21": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๑" },
+      "2027-12-27": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๑" },
+
+      // 2028
+      "2028-01-04": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๒" },
+      "2028-01-11": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๒" },
+      "2028-01-19": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๒" },
+      "2028-01-26": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๒" },
+      "2028-02-03": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๓" },
+      "2028-02-10": { title: "Makha Bucha Day (Wan Phra)", thai: "วันมาฆบูชา (ขึ้น ๑๕ ค่ำ เดือน ๓)", major: true },
+      "2028-02-18": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๓" },
+      "2028-02-24": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๓" },
+      "2028-03-03": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๔" },
+      "2028-03-10": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๔" },
+      "2028-03-18": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๔" },
+      "2028-03-25": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๔" },
+      "2028-04-02": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๕" },
+      "2028-04-09": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๕" },
+      "2028-04-17": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๕" },
+      "2028-04-23": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๕" },
+      "2028-05-01": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๖" },
+      "2028-05-08": { title: "Visakha Bucha Day (Wan Phra)", thai: "วันวิสาขบูชา (ขึ้น ๑๕ ค่ำ เดือน ๖)", major: true },
+      "2028-05-16": { title: "Atthami Bucha / Wan Phra", thai: "วันอัฏฐมีบูชา (แรม ๘ ค่ำ เดือน ๖)", major: true },
+      "2028-05-23": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๖" },
+      "2028-05-31": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๗" },
+      "2028-06-07": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๗" },
+      "2028-06-15": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๗" },
+      "2028-06-21": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๗" },
+      "2028-06-29": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๘" },
+      "2028-07-06": { title: "Asarnha Bucha Day (Wan Phra)", thai: "วันอาสาฬหบูชา (ขึ้น ๑๕ ค่ำ เดือน ๘)", major: true },
+      "2028-07-07": { title: "Khao Phansa (Buddhist Lent)", thai: "วันเข้าพรรษา (แรม ๑ ค่ำ เดือน ๘)", major: true },
+      "2028-07-14": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๘" },
+      "2028-07-21": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๘" },
+      "2028-07-29": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๘ หลัง" },
+      "2028-08-05": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๘ หลัง" },
+      "2028-08-13": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๘ หลัง" },
+      "2028-08-19": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๘ หลัง" },
+      "2028-08-27": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๙" },
+      "2028-09-03": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๙" },
+      "2028-09-11": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๙" },
+      "2028-09-18": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๙" },
+      "2028-09-26": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๑๐" },
+      "2028-10-03": { title: "Ok Phansa / Wan Phra", thai: "วันออกพรรษา (ขึ้น ๑๕ ค่ำ เดือน ๑๑)", major: true },
+      "2028-10-04": { title: "Tak Bat Devo", thai: "วันตักบาตรเทโว (แรม ๑ ค่ำ เดือน ๑๑)", major: true },
+      "2028-10-11": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๑๑" },
+      "2028-10-17": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๑๑" },
+      "2028-10-25": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๑๒" },
+      "2028-11-01": { title: "Loy Krathong / Wan Phra", thai: "วันลอยกระทง (ขึ้น ๑๕ ค่ำ เดือน ๑๒)", major: true },
+      "2028-11-09": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๑๒" },
+      "2028-11-16": { title: "Wan Phra (15th Waning)", thai: "วันพระ แรม ๑๕ ค่ำ เดือน ๑๒" },
+      "2028-11-24": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๑" },
+      "2028-12-01": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๑" },
+      "2028-12-09": { title: "Wan Phra (8th Waning)", thai: "วันพระ แรม ๘ ค่ำ เดือน ๑" },
+      "2028-12-15": { title: "Wan Phra (14th Waning)", thai: "วันพระ แรม ๑๔ ค่ำ เดือน ๑" },
+      "2028-12-23": { title: "Wan Phra (8th Waxing)", thai: "วันพระ ขึ้น ๘ ค่ำ เดือน ๒" },
+      "2028-12-30": { title: "Wan Phra (15th Waxing)", thai: "วันพระ ขึ้น ๑๕ ค่ำ เดือน ๒" }
+    };
+
+    /**
+     * ============================================================================
+     * 6. MOON PHASES DATASET — NOV 2026 THROUGH DEC 2028
+     * ============================================================================
+     */
+    const MOON_PHASES = {
+      // Nov - Dec 2026
+      "2026-11-01": { phase: "Last Quarter", icon: "🌗" },
+      "2026-11-09": { phase: "New Moon", icon: "🌑" },
+      "2026-11-17": { phase: "First Quarter", icon: "🌓" },
+      "2026-11-24": { phase: "Full Moon", icon: "🌕" },
+      "2026-12-01": { phase: "Last Quarter", icon: "🌗" },
+      "2026-12-09": { phase: "New Moon", icon: "🌑" },
+      "2026-12-17": { phase: "First Quarter", icon: "🌓" },
+      "2026-12-24": { phase: "Full Moon", icon: "🌕" },
+      "2026-12-30": { phase: "Last Quarter", icon: "🌗" },
+
+      // 2027
+      "2027-01-08": { phase: "New Moon", icon: "🌑" },
+      "2027-01-16": { phase: "First Quarter", icon: "🌓" },
+      "2027-01-22": { phase: "Full Moon", icon: "🌕" },
+      "2027-01-29": { phase: "Last Quarter", icon: "🌗" },
+      "2027-02-06": { phase: "New Moon", icon: "🌑" },
+      "2027-02-14": { phase: "First Quarter", icon: "🌓" },
+      "2027-02-21": { phase: "Full Moon", icon: "🌕" },
+      "2027-02-28": { phase: "Last Quarter", icon: "🌗" },
+      "2027-03-08": { phase: "New Moon", icon: "🌑" },
+      "2027-03-15": { phase: "First Quarter", icon: "🌓" },
+      "2027-03-22": { phase: "Full Moon", icon: "🌕" },
+      "2027-03-30": { phase: "Last Quarter", icon: "🌗" },
+      "2027-04-07": { phase: "New Moon", icon: "🌑" },
+      "2027-04-14": { phase: "First Quarter", icon: "🌓" },
+      "2027-04-21": { phase: "Full Moon", icon: "🌕" },
+      "2027-04-29": { phase: "Last Quarter", icon: "🌗" },
+      "2027-05-06": { phase: "New Moon", icon: "🌑" },
+      "2027-05-13": { phase: "First Quarter", icon: "🌓" },
+      "2027-05-20": { phase: "Full Moon", icon: "🌕" },
+      "2027-05-28": { phase: "Last Quarter", icon: "🌗" },
+      "2027-06-05": { phase: "New Moon", icon: "🌑" },
+      "2027-06-11": { phase: "First Quarter", icon: "🌓" },
+      "2027-06-19": { phase: "Full Moon", icon: "🌕" },
+      "2027-06-27": { phase: "Last Quarter", icon: "🌗" },
+      "2027-07-04": { phase: "New Moon", icon: "🌑" },
+      "2027-07-11": { phase: "First Quarter", icon: "🌓" },
+      "2027-07-18": { phase: "Full Moon", icon: "🌕" },
+      "2027-07-26": { phase: "Last Quarter", icon: "🌗" },
+      "2027-08-02": { phase: "New Moon", icon: "🌑" },
+      "2027-08-09": { phase: "First Quarter", icon: "🌓" },
+      "2027-08-17": { phase: "Full Moon", icon: "🌕" },
+      "2027-08-25": { phase: "Last Quarter", icon: "🌗" },
+      "2027-08-31": { phase: "Second New Moon", icon: "🌑", note: "Black Moon" },
+      "2027-09-08": { phase: "First Quarter", icon: "🌓" },
+      "2027-09-16": { phase: "Full Moon", icon: "🌕" },
+      "2027-09-23": { phase: "Last Quarter", icon: "🌗" },
+      "2027-09-30": { phase: "New Moon", icon: "🌑" },
+      "2027-10-07": { phase: "First Quarter", icon: "🌓" },
+      "2027-10-15": { phase: "Full Moon", icon: "🌕" },
+      "2027-10-22": { phase: "Last Quarter", icon: "🌗" },
+      "2027-10-29": { phase: "New Moon", icon: "🌑" },
+      "2027-11-06": { phase: "First Quarter", icon: "🌓" },
+      "2027-11-14": { phase: "Full Moon", icon: "🌕" },
+      "2027-11-21": { phase: "Last Quarter", icon: "🌗" },
+      "2027-11-28": { phase: "New Moon", icon: "🌑" },
+      "2027-12-06": { phase: "First Quarter", icon: "🌓" },
+      "2027-12-13": { phase: "Full Moon", icon: "🌕" },
+      "2027-12-20": { phase: "Last Quarter", icon: "🌗" },
+      "2027-12-28": { phase: "New Moon", icon: "🌑" },
+
+      // 2028 (Leap Year)
+      "2028-01-04": { phase: "First Quarter", icon: "🌓" },
+      "2028-01-12": { phase: "Full Moon", icon: "🌕" },
+      "2028-01-20": { phase: "Last Quarter", icon: "🌗" },
+      "2028-01-26": { phase: "New Moon", icon: "🌑" },
+      "2028-02-03": { phase: "First Quarter", icon: "🌓" },
+      "2028-02-10": { phase: "Full Moon", icon: "🌕" },
+      "2028-02-18": { phase: "Last Quarter", icon: "🌗" },
+      "2028-02-25": { phase: "New Moon", icon: "🌑" },
+      "2028-03-03": { phase: "First Quarter", icon: "🌓" },
+      "2028-03-11": { phase: "Full Moon", icon: "🌕" },
+      "2028-03-19": { phase: "Last Quarter", icon: "🌗" },
+      "2028-03-26": { phase: "New Moon", icon: "🌑" },
+      "2028-04-02": { phase: "First Quarter", icon: "🌓" },
+      "2028-04-09": { phase: "Full Moon", icon: "🌕" },
+      "2028-04-17": { phase: "Last Quarter", icon: "🌗" },
+      "2028-04-24": { phase: "New Moon", icon: "🌑" },
+      "2028-05-01": { phase: "First Quarter", icon: "🌓" },
+      "2028-05-09": { phase: "Full Moon", icon: "🌕" },
+      "2028-05-17": { phase: "Last Quarter", icon: "🌗" },
+      "2028-05-24": { phase: "New Moon", icon: "🌑" },
+      "2028-05-31": { phase: "First Quarter", icon: "🌓" },
+      "2028-06-07": { phase: "Full Moon", icon: "🌕" },
+      "2028-06-15": { phase: "Last Quarter", icon: "🌗" },
+      "2028-06-22": { phase: "New Moon", icon: "🌑" },
+      "2028-06-29": { phase: "First Quarter", icon: "🌓" },
+      "2028-07-07": { phase: "Full Moon", icon: "🌕" },
+      "2028-07-15": { phase: "Last Quarter", icon: "🌗" },
+      "2028-07-22": { phase: "New Moon", icon: "🌑" },
+      "2028-07-29": { phase: "First Quarter", icon: "🌓" },
+      "2028-08-05": { phase: "Full Moon", icon: "🌕" },
+      "2028-08-13": { phase: "Last Quarter", icon: "🌗" },
+      "2028-08-20": { phase: "New Moon", icon: "🌑" },
+      "2028-08-27": { phase: "First Quarter", icon: "🌓" },
+      "2028-09-04": { phase: "Full Moon", icon: "🌕" },
+      "2028-09-12": { phase: "Last Quarter", icon: "🌗" },
+      "2028-09-19": { phase: "New Moon", icon: "🌑" },
+      "2028-09-26": { phase: "First Quarter", icon: "🌓" },
+      "2028-10-03": { phase: "Full Moon", icon: "🌕" },
+      "2028-10-11": { phase: "Last Quarter", icon: "🌗" },
+      "2028-10-18": { phase: "New Moon", icon: "🌑" },
+      "2028-10-25": { phase: "First Quarter", icon: "🌓" },
+      "2028-11-02": { phase: "Full Moon", icon: "🌕" },
+      "2028-11-09": { phase: "Last Quarter", icon: "🌗" },
+      "2028-11-16": { phase: "New Moon", icon: "🌑" },
+      "2028-11-24": { phase: "First Quarter", icon: "🌓" },
+      "2028-12-01": { phase: "Full Moon", icon: "🌕" },
+      "2028-12-09": { phase: "Last Quarter", icon: "🌗" },
+      "2028-12-16": { phase: "New Moon", icon: "🌑" },
+      "2028-12-24": { phase: "First Quarter", icon: "🌓" },
+      "2028-12-31": { phase: "Second Full Moon", icon: "🌕", note: "Blue Moon" }
+    };
+
+    /**
+     * ============================================================================
+     * 7. SOCIAL MEDIA & CONTENT CREATOR CALENDAR (DYNAMIC + FIXED DATES)
+     * ============================================================================
+     */
+    function getSocialMediaEvents(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const dow = dateObj.getDay(); // 0=Sun, 6=Sat
+      const results = [];
+
+      // Fixed annual creator / marketing dates
+      const fixedMap = {
+        "01-01": "New Year Campaign Launch",
+        "01-16": "Thai Teachers' Day (วันครู)",
+        "02-14": "Valentine's Day Campaign",
+        "03-08": "International Women's Day",
+        "04-22": "Earth Day Content Hook",
+        "05-01": "Labor Day / May Day Promo",
+        "06-01": "Pride Month Kickoff",
+        "06-30": "World Social Media Day",
+        "07-17": "World Emoji Day",
+        "08-08": "8.8 Mega Sale Campaign",
+        "08-12": "Thai Mother's Day Content",
+        "09-09": "9.9 Super Shopping Day",
+        "10-05": "World & Myanmar Teachers' Day",
+        "10-10": "10.10 Brand Festival",
+        "10-31": "Halloween Campaign",
+        "11-11": "11.11 Singles' Day Mega Sale",
+        "11-20": "World Children's Day",
+        "12-05": "Thai Father's Day Content",
+        "12-12": "12.12 Year-End Sale",
+        "12-25": "Christmas Campaign",
+        "12-31": "Year-End Recap & NYE Reel"
+      };
+      const mmdd = `${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      if (fixedMap[mmdd]) {
+        results.push(fixedMap[mmdd]);
+      }
+
+      // Thai National Children's Day: 2nd Saturday of January
+      if (m === 1 && dow === 6 && d >= 8 && d <= 14) {
+        results.push("Thai National Children's Day (วันเด็กแห่งชาติ)");
+      }
+
+      // Black Friday (Friday after 4th Thursday of Nov) & Cyber Monday
+      if (m === 11 && dow === 5 && d >= 23 && d <= 29) {
+        results.push("Black Friday Ad Rush");
+      }
+      if (m === 11 && dow === 1 && d >= 26 && d <= 30) {
+        results.push("Cyber Monday Promo");
+      }
+      if (m === 12 && dow === 1 && d <= 2) {
+        // Check if Nov 26/27 was Black Friday
+        const prevFri = new Date(y, 10, d + 30 - 3);
+        if (prevFri.getDate() >= 26) {
+          results.push("Cyber Monday Promo");
+        }
+      }
+
+      return results;
+    }
+
+    /**
+     * ============================================================================
+     * 8. STYLING MAPS & LOCALSTORAGE PERSISTENCE
+     * ============================================================================
+     */
+    const COUNTRY_STYLES = {
+      MM: { label: "Myanmar", badgeBg: "bg-amber-100 text-amber-900 border-amber-300", pillBg: "bg-amber-500 text-white" },
+      TH: { label: "Thailand", badgeBg: "bg-indigo-100 text-indigo-900 border-indigo-300", pillBg: "bg-indigo-600 text-white" },
+      US: { label: "United States", badgeBg: "bg-rose-100 text-rose-900 border-rose-300", pillBg: "bg-rose-600 text-white" }
+    };
+
+    const TASK_CALENDAR_STYLES = {
+      WORK: {
+        name: "Work · Hourglass Enterprise",
+        short: "Hourglass",
+        icon: "💼",
+        badge: "bg-blue-100 text-blue-950 border-blue-300",
+        pill: "bg-blue-600 text-white"
+      },
+      MCU: {
+        name: "University · MCU",
+        short: "MCU",
+        icon: "🎓",
+        badge: "bg-purple-100 text-purple-950 border-purple-300",
+        pill: "bg-purple-600 text-white"
+      },
+      FREELANCE: {
+        name: "Freelance",
+        short: "Freelance",
+        icon: "🚀",
+        badge: "bg-teal-100 text-teal-950 border-teal-300",
+        pill: "bg-teal-600 text-white"
+      }
+    };
+
+    const JOURNAL_STATUS_STYLES = {
+      plan: {
+        label: "Plan (Future)",
+        dot: "🔵",
+        cellClass: "text-blue-600 bg-blue-50/90 border-blue-300 font-semibold",
+        cardClass: "border-l-4 border-l-blue-600 bg-blue-50/60 border-blue-200 text-blue-800"
+      },
+      happened: {
+        label: "Made It / Happened",
+        dot: "⚫",
+        cellClass: "text-gray-950 bg-gray-100 border-gray-400 font-bold",
+        cardClass: "border-l-4 border-l-gray-900 bg-gray-100/90 border-gray-300 text-gray-950 font-semibold"
+      },
+      missed: {
+        label: "Left Behind / Didn't Happen",
+        dot: "🟢",
+        cellClass: "text-green-700 bg-green-50/90 border-green-300 font-semibold",
+        cardClass: "border-l-4 border-l-green-600 bg-green-50/70 border-green-200 text-green-800"
+      }
+    };
+
+    const STORAGE_KEY = "creatorLifeOS_2026_2028_v1";
+
+    function getLiveTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function findTimelineIndexForDate(dateKey) {
+      const [y, m] = dateKey.split("-").map(Number);
+      const idx = MONTHS_TIMELINE.findIndex((item) => item.year === y && item.month === m - 1);
+      return idx >= 0 ? idx : 0; // Defaults to Nov 2026 if outside range
+    }
+
+    function buildSeedData(todayKey) {
+      return {
+        filters: {
+          WORK: true,
+          MCU: true,
+          FREELANCE: true,
+          SOCIAL: true,
+          MM: true,
+          TH: true,
+          US: true,
+          BUDDHIST: true,
+          CULTURAL: true,
+          MOON: true,
+          JOURNAL: true,
+          HABITS: true
+        },
+        tasks: {
+          [todayKey]: [
+            { id: "seed-t1", calendar: "WORK", time: "10:00", title: "Hourglass Enterprise · Q4 Ad Creative Review" },
+            { id: "seed-t2", calendar: "MCU", time: "14:00", title: "MCU Research Methodology Assignment Draft" }
+          ],
+          "2026-11-30": [
+            { id: "seed-t3", calendar: "FREELANCE", time: "16:00", title: "Freelance Client Social Media Content Grid Delivery" }
+          ]
+        },
+        journals: {
+          [todayKey]: [
+            { id: "seed-j1", text: "Completed morning workout & Hourglass client deck", status: "happened" },
+            { id: "seed-j2", text: "Prepare Dec 12.12 media buying budget sheet", status: "plan" }
+          ],
+          "2026-11-25": [
+            { id: "seed-j3", text: "Evening run at Lumpini Park (rained out)", status: "missed" }
+          ]
+        },
+        habits: {
+          [todayKey]: {
+            bath: true,
+            loo: true,
+            hydrate: true,
+            washcloth: false,
+            workout: true,
+            vegetables: false,
+            hangout: false,
+            beer: false
+          }
+        }
+      };
+    }
+
+    function loadAppState() {
+      const todayKey = getLiveTodayKey();
+      const clampedSelected =
+        todayKey >= "2026-11-01" && todayKey <= "2028-12-31" ? todayKey : "2026-11-27";
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            timelineIndex: findTimelineIndexForDate(clampedSelected),
+            selectedDate: clampedSelected,
+            filters: { ...buildSeedData(clampedSelected).filters, ...(parsed.filters || {}) },
+            tasks: parsed.tasks || {},
+            journals: parsed.journals || {},
+            habits: parsed.habits || {}
+          };
+        }
+      } catch (err) {
+        console.error("Error reading localStorage:", err);
+      }
+
+      const seed = buildSeedData(clampedSelected);
+      return {
+        timelineIndex: findTimelineIndexForDate(clampedSelected),
+        selectedDate: clampedSelected,
+        filters: seed.filters,
+        tasks: seed.tasks,
+        journals: seed.journals,
+        habits: seed.habits
+      };
+    }
+
+    const state = loadAppState();
+
+    function persistState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            filters: state.filters,
+            tasks: state.tasks,
+            journals: state.journals,
+            habits: state.habits
+          })
+        );
+      } catch (err) {
+        console.error("Failed to save state:", err);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 9. HELPER UTILITIES & LIVE CLOCK
+     * ============================================================================
+     */
+    function formatDateKey(year, monthIndex, day) {
+      return `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    function parseDateKey(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatHumanDate(dateKey) {
+      const dt = parseDateKey(dateKey);
+      return `${WEEKDAY_NAMES[dt.getDay()]}, ${MONTH_NAMES[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`;
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = msg;
+      el.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("translate-y-20", "opacity-0");
+      }, 2400);
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const dayName = WEEKDAY_NAMES[now.getDay()].slice(0, 3);
+      const monthName = MONTH_SHORT[now.getMonth()];
+      const dateNum = now.getDate();
+      const yearNum = now.getFullYear();
+      const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("live-clock-text").textContent = `${dayName}, ${monthName} ${dateNum}, ${yearNum} · ${timeStr}`;
+    }
+
+    /**
+     * ============================================================================
+     * 10. RENDERING ENGINE
+     * ============================================================================
+     */
+    function populateMonthYearDropdown() {
+      const select = document.getElementById("month-year-select");
+      select.innerHTML = MONTHS_TIMELINE.map(
+        (item, idx) => `<option value="${idx}">${MONTH_NAMES[item.month]} ${item.year}</option>`
+      ).join("");
+    }
+
+    function syncFilterCheckboxes() {
+      Object.keys(state.filters).forEach((key) => {
+        const cb = document.getElementById(`filter-${key}`);
+        if (cb) cb.checked = Boolean(state.filters[key]);
+      });
+    }
+
+    function renderCalendarGrid() {
+      const grid = document.getElementById("calendar-grid");
+      const titleEl = document.getElementById("active-month-title");
+      const selectEl = document.getElementById("month-year-select");
+      const prevBtn = document.getElementById("prev-month");
+      const nextBtn = document.getElementById("next-month");
+
+      const { year, month } = MONTHS_TIMELINE[state.timelineIndex];
+      titleEl.textContent = `${MONTH_NAMES[month]} ${year}`;
+      selectEl.value = String(state.timelineIndex);
+
+      prevBtn.disabled = state.timelineIndex === 0;
+      nextBtn.disabled = state.timelineIndex === MONTHS_TIMELINE.length - 1;
+
+      // Monday-first calculation (Mon=0 ... Sat=5, Sun=6)
+      const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const totalCells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+      const liveToday = getLiveTodayKey();
+
+      let html = "";
+
+      for (let i = 0; i < totalCells; i++) {
+        const dayNum = i - firstWeekday + 1;
+        const dayOfWeek = i % 7; // 5 = Sat, 6 = Sun
+        const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
+
+        if (dayNum < 1 || dayNum > daysInMonth) {
+          html += `<div class="min-h-[142px] sm:min-h-[164px] ${
+            isWeekend ? "bg-rose-50/25" : "bg-slate-50/70"
+          }"></div>`;
+          continue;
+        }
+
+        const dateKey = formatDateKey(year, month, dayNum);
+        const isSelected = state.selectedDate === dateKey;
+        const isToday = dateKey === liveToday;
+
+        // Gather visible layers for this day
+        const dayHolidays = (HOLIDAYS_DATA[dateKey] || []).filter((h) => state.filters[h.country]);
+        const buddhistInfo = state.filters.BUDDHIST ? BUDDHIST_HOLIDAYS[dateKey] : null;
+        const culturalInfo = state.filters.CULTURAL ? CULTURAL_HOLIDAYS[dateKey] : null;
+        const moonInfo = state.filters.MOON ? MOON_PHASES[dateKey] : null;
+        const socialList = state.filters.SOCIAL ? getSocialMediaEvents(dateKey) : [];
+        const dayTasks = (state.tasks[dateKey] || []).filter((t) => state.filters[t.calendar]);
+        const dayJournals = state.filters.JOURNAL ? state.journals[dateKey] || [] : [];
+        const dayHabits = state.habits[dateKey] || {};
+
+        // Build stacked content pills
+        const badges = [];
+
+        // 1. Custom Tasks (Work: Hourglass, University: MCU, Freelance)
+        dayTasks.forEach((t) => {
+          const cal = TASK_CALENDAR_STYLES[t.calendar] || TASK_CALENDAR_STYLES.WORK;
+          badges.push(`
+            <div
+              title="[${cal.name}] ${t.time ? t.time + ' - ' : ''}${escapeHTML(t.title)}"
+              class="text-[10px] sm:text-[11px] leading-tight font-semibold px-1.5 py-0.5 rounded border truncate ${cal.badge}"
+            >
+              <span>${cal.icon}</span> <span class="font-bold">${cal.short}:</span> ${escapeHTML(t.title)}
+            </div>
+          `);
+        });
+
+        // 2. Color-Coded Journal Entries (Blue = Plan, Black = Made It, Green = Missed)
+        dayJournals.forEach((j) => {
+          const st = JOURNAL_STATUS_STYLES[j.status] || JOURNAL_STATUS_STYLES.plan;
+          badges.push(`
+            <div
+              title="[Journal · ${st.label}] ${escapeHTML(j.text)}"
+              class="text-[10px] sm:text-[11px] leading-tight px-1.5 py-0.5 rounded border truncate ${st.cellClass}"
+            >
+              <span>${st.dot}</span> ${escapeHTML(j.text)}
+            </div>
+          `);
+        });
+
+        // 3. Cultural Holidays (CNY & Diwali)
+        if (culturalInfo) {
+          badges.push(`
+            <div
+              title="${escapeHTML(culturalInfo.name)}"
+              class="text-[10px] sm:text-[11px] leading-tight font-bold px-1.5 py-0.5 rounded border truncate bg-red-100 text-red-900 border-red-300"
+            >
+              ${culturalInfo.icon} ${escapeHTML(culturalInfo.name)}
+            </div>
+          `);
+        }
+
+        // 4. Major Buddhist Holidays
+        if (buddhistInfo && buddhistInfo.major) {
+          badges.push(`
+            <div
+              title="${escapeHTML(buddhistInfo.title)} (${escapeHTML(buddhistInfo.thai)})"
+              class="text-[10px] sm:text-[11px] leading-tight font-semibold px-1.5 py-0.5 rounded border truncate bg-yellow-100 text-yellow-950 border-yellow-300"
+            >
+              ☸️ ${escapeHTML(buddhistInfo.title)}
+            </div>
+          `);
+        }
+
+        // 5. Country Holidays (MM, TH, US)
+        dayHolidays.forEach((h) => {
+          const cs = COUNTRY_STYLES[h.country];
+          badges.push(`
+            <div
+              title="[${h.country}] ${escapeHTML(h.name)}"
+              class="text-[10px] sm:text-[11px] leading-tight font-medium px-1.5 py-0.5 rounded border truncate ${cs.badgeBg}"
+            >
+              <span class="font-bold">${h.country}</span> · ${escapeHTML(h.name)}
+            </div>
+          `);
+        });
+
+        // 6. Social Media & Content Creator Hooks
+        socialList.forEach((sTitle) => {
+          badges.push(`
+            <div
+              title="[Social Media] ${escapeHTML(sTitle)}"
+              class="text-[10px] sm:text-[11px] leading-tight font-medium px-1.5 py-0.5 rounded border truncate bg-pink-100/90 text-pink-900 border-pink-300"
+            >
+              📱 ${escapeHTML(sTitle)}
+            </div>
+          `);
+        });
+
+        const visibleBadges = badges.slice(0, 4).join("");
+        const overflowCount = badges.length - 4;
+
+        // 8-Icon Mini Daily Habit Checklist Bar at bottom of cell
+        const habitStripHTML = state.filters.HABITS
+          ? `
+            <div class="mt-auto pt-1.5 border-t border-slate-100 flex items-center justify-between gap-0.5 w-full">
+              ${DAILY_HABITS.map((hb) => {
+                const done = Boolean(dayHabits[hb.id]);
+                return `
+                  <button
+                    type="button"
+                    data-habit-date="${dateKey}"
+                    data-habit-id="${hb.id}"
+                    title="${hb.label}: ${done ? "Completed ✓ (click to untick)" : "Not done yet (click to tick)"}"
+                    class="habit-chip flex-1 flex items-center justify-center py-0.5 rounded text-[11px] sm:text-xs cursor-pointer ${
+                      done
+                        ? "bg-emerald-100/90 ring-1 ring-emerald-400/80 opacity-100"
+                        : "opacity-30 grayscale hover:opacity-75 hover:bg-slate-100"
+                    }"
+                  >
+                    ${hb.icon}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `
+          : "";
+
+        html += `
+          <div
+            role="button"
+            tabindex="0"
+            data-date="${dateKey}"
+            class="group relative min-h-[146px] sm:min-h-[172px] p-1.5 sm:p-2 flex flex-col justify-between transition cursor-pointer focus:outline-none ${
+              isSelected
+                ? "bg-blue-50/35 ring-2 ring-inset ring-slate-900 z-10"
+                : isToday
+                ? "bg-emerald-50/40 ring-2 ring-inset ring-emerald-500"
+                : isWeekend
+                ? "bg-rose-50/25 hover:bg-rose-50/50"
+                : "bg-white hover:bg-slate-50/90"
+            }"
+          >
+            <!-- Top Row: Date Number (SAT & SUN in RED), Today Pill, Wan Phra & Moon -->
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <div class="flex items-center gap-1">
+                  <span
+                    class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full text-xs sm:text-sm font-extrabold ${
+                      isToday
+                        ? "bg-emerald-600 text-white shadow-xs"
+                        : isSelected
+                        ? "bg-slate-900 text-white"
+                        : isWeekend
+                        ? "text-rose-600 group-hover:bg-rose-100/70"
+                        : "text-slate-800 group-hover:bg-slate-200/70"
+                    }"
+                  >
+                    ${dayNum}
+                  </span>
+                  ${
+                    isToday
+                      ? `<span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-600 text-white">Today</span>`
+                      : ""
+                  }
+                </div>
+
+                <div class="flex items-center gap-1">
+                  ${
+                    buddhistInfo
+                      ? `<span
+                          title="${escapeHTML(buddhistInfo.title)} — ${escapeHTML(buddhistInfo.thai)}"
+                          class="inline-flex items-center text-[11px] px-1 py-0.5 rounded bg-yellow-100 border border-yellow-300"
+                        >☸️</span>`
+                      : ""
+                  }
+                  ${
+                    moonInfo
+                      ? `<span
+                          title="${moonInfo.phase}${moonInfo.note ? ' (' + moonInfo.note + ')' : ''}"
+                          class="inline-flex items-center text-xs px-1 py-0.5 rounded bg-slate-100 border border-slate-200"
+                        >${moonInfo.icon}</span>`
+                      : ""
+                  }
+                </div>
+              </div>
+
+              <!-- Middle Stack: Tasks, Journals, Holidays, Social Media -->
+              <div class="space-y-1 overflow-hidden">
+                ${visibleBadges}
+                ${
+                  overflowCount > 0
+                    ? `<div class="text-[10px] font-bold text-slate-500 pl-1">+${overflowCount} more items</div>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <!-- Bottom Strip: 8-Icon Mini Daily Checklist -->
+            ${habitStripHTML}
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function renderDayInspector() {
+      const dateKey = state.selectedDate;
+      const liveToday = getLiveTodayKey();
+
+      document.getElementById("selected-date-heading").textContent = formatHumanDate(dateKey);
+
+      const todayPill = document.getElementById("selected-today-pill");
+      if (dateKey === liveToday) {
+        todayPill.classList.remove("hidden");
+      } else {
+        todayPill.classList.add("hidden");
+      }
+
+      // Moon Badge
+      const moonBadge = document.getElementById("selected-moon-badge");
+      const moonInfo = MOON_PHASES[dateKey];
+      if (moonInfo) {
+        moonBadge.classList.remove("hidden");
+        moonBadge.classList.add("inline-flex");
+        moonBadge.innerHTML = `<span>${moonInfo.icon}</span><span>${moonInfo.phase}</span>`;
+      } else {
+        moonBadge.classList.add("hidden");
+        moonBadge.classList.remove("inline-flex");
+      }
+
+      // 1. Render 8 Daily Habits in Inspector
+      const dayHabits = state.habits[dateKey] || {};
+      const completedCount = DAILY_HABITS.filter((h) => dayHabits[h.id]).length;
+      document.getElementById("habit-progress-badge").textContent = `${completedCount} / 8 done`;
+
+      document.getElementById("inspector-habits-grid").innerHTML = DAILY_HABITS.map((hb) => {
+        const done = Boolean(dayHabits[hb.id]);
+        return `
+          <button
+            type="button"
+            data-inspector-habit="${hb.id}"
+            class="flex flex-col items-center justify-center p-1.5 rounded-xl border text-center transition cursor-pointer ${
+              done
+                ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold shadow-2xs"
+                : "bg-slate-50 border-slate-200 text-slate-500 opacity-70 hover:opacity-100"
+            }"
+          >
+            <span class="text-base leading-none mb-1 ${done ? "" : "grayscale"}">${hb.icon}</span>
+            <span class="text-[10px] leading-tight truncate w-full">${hb.label}</span>
+          </button>
+        `;
+      }).join("");
+
+      // 2. Render Color-Coded Journal Entries with One-Tap Color Overwrite Buttons
+      const journals = state.journals[dateKey] || [];
+      const journalListEl = document.getElementById("selected-journal-list");
+
+      if (journals.length === 0) {
+        journalListEl.innerHTML = `<p class="text-xs text-slate-400 italic">No journal notes for this date yet.</p>`;
+      } else {
+        journalListEl.innerHTML = journals
+          .map((entry) => {
+            const st = JOURNAL_STATUS_STYLES[entry.status] || JOURNAL_STATUS_STYLES.plan;
+            return `
+              <div class="p-2.5 rounded-xl border ${st.cardClass} space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-xs leading-relaxed break-words">
+                    <span class="mr-1">${st.dot}</span>${escapeHTML(entry.text)}
+                  </p>
+                  <button
+                    type="button"
+                    data-del-journal="${entry.id}"
+                    class="p-1 rounded hover:bg-black/10 text-slate-500 cursor-pointer shrink-0"
+                    title="Delete journal note"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <!-- Color Overwrite Action Strip -->
+                <div class="flex flex-wrap items-center justify-between gap-1 pt-1.5 border-t border-black/10 text-[10px] font-bold">
+                  <span class="opacity-75">${st.label}</span>
+                  <div class="flex items-center gap-1">
+                    ${
+                      entry.status !== "happened"
+                        ? `<button
+                            type="button"
+                            data-journal-status-id="${entry.id}"
+                            data-new-status="happened"
+                            class="px-2 py-0.5 rounded bg-gray-900 text-white hover:bg-black transition cursor-pointer"
+                            title="Overwrite with Black: Plan actually happened!"
+                          >
+                            ⚫ Made It
+                          </button>`
+                        : ""
+                    }
+                    ${
+                      entry.status !== "missed"
+                        ? `<button
+                            type="button"
+                            data-journal-status-id="${entry.id}"
+                            data-new-status="missed"
+                            class="px-2 py-0.5 rounded bg-green-600 text-white hover:bg-green-700 transition cursor-pointer"
+                            title="Overwrite with Green: Plan didn't happen"
+                          >
+                            🟢 Missed
+                          </button>`
+                        : ""
+                    }
+                    ${
+                      entry.status !== "plan"
+                        ? `<button
+                            type="button"
+                            data-journal-status-id="${entry.id}"
+                            data-new-status="plan"
+                            class="px-2 py-0.5 rounded bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer"
+                            title="Reset back to Blue Plan"
+                          >
+                            🔵 Plan
+                          </button>`
+                        : ""
+                    }
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // 3. Render Multi-Calendar Tasks (Work: Hourglass Enterprise, University: MCU, Freelance)
+      const tasks = state.tasks[dateKey] || [];
+      document.getElementById("tasks-count-badge").textContent = `${tasks.length} ${tasks.length === 1 ? "item" : "items"}`;
+      const tasksListEl = document.getElementById("selected-tasks-list");
+
+      if (tasks.length === 0) {
+        tasksListEl.innerHTML = `<p class="text-xs text-slate-400 italic">No Work, MCU, or Freelance tasks scheduled.</p>`;
+      } else {
+        const sortedTasks = [...tasks].sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+        tasksListEl.innerHTML = sortedTasks
+          .map((t) => {
+            const cal = TASK_CALENDAR_STYLES[t.calendar] || TASK_CALENDAR_STYLES.WORK;
+            const isHidden = !state.filters[t.calendar];
+            return `
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl border ${cal.badge} ${isHidden ? "opacity-55" : ""}">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${cal.pill}">
+                      ${cal.icon} ${cal.short}
+                    </span>
+                    ${t.time ? `<span class="text-[10px] font-bold opacity-80">${t.time}</span>` : ""}
+                    ${isHidden ? `<span class="text-[9px] uppercase font-bold opacity-70">(Hidden)</span>` : ""}
+                  </div>
+                  <p class="text-xs font-semibold mt-1 truncate">${escapeHTML(t.title)}</p>
+                </div>
+                <button
+                  type="button"
+                  data-del-task="${t.id}"
+                  class="p-1.5 rounded-lg hover:bg-black/10 cursor-pointer shrink-0"
+                  title="Delete item"
+                >
+                  ✕
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // 4. Render Holidays, Wan Phra, Cultural & Social Media Days
+      const obsEl = document.getElementById("selected-observances-list");
+      const obsItems = [];
+
+      const cultural = CULTURAL_HOLIDAYS[dateKey];
+      if (cultural) {
+        obsItems.push(`
+          <div class="p-2 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs font-bold flex items-center gap-2">
+            <span class="text-base">${cultural.icon}</span>
+            <span>${escapeHTML(cultural.name)}</span>
+          </div>
+        `);
+      }
+
+      const buddhist = BUDDHIST_HOLIDAYS[dateKey];
+      if (buddhist) {
+        obsItems.push(`
+          <div class="p-2 rounded-xl bg-yellow-50 border border-yellow-300 text-yellow-950 text-xs flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-base">☸️</span>
+              <div class="min-w-0">
+                <p class="font-bold truncate">${escapeHTML(buddhist.title)}</p>
+                <p class="text-[10px] text-yellow-800 truncate">${escapeHTML(buddhist.thai)}</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold text-yellow-800 shrink-0">วันพระ</span>
+          </div>
+        `);
+      }
+
+      (HOLIDAYS_DATA[dateKey] || []).forEach((h) => {
+        const cs = COUNTRY_STYLES[h.country];
+        obsItems.push(`
+          <div class="p-2 rounded-xl border ${cs.badgeBg} text-xs flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${cs.pillBg}">${h.country}</span>
+              <span class="font-semibold truncate">${escapeHTML(h.name)}</span>
+            </div>
+            <span class="text-[10px] opacity-75 shrink-0">${cs.label}</span>
+          </div>
+        `);
+      });
+
+      getSocialMediaEvents(dateKey).forEach((sTitle) => {
+        obsItems.push(`
+          <div class="p-2 rounded-xl bg-pink-50 border border-pink-200 text-pink-900 text-xs font-semibold flex items-center gap-2">
+            <span>📱</span>
+            <span>${escapeHTML(sTitle)}</span>
+          </div>
+        `);
+      });
+
+      obsEl.innerHTML =
+        obsItems.length > 0
+          ? obsItems.join("")
+          : `<p class="text-xs text-slate-400 italic">No public holidays or creator dates on this day.</p>`;
+    }
+
+    function renderMonthSummary() {
+      const { year, month } = MONTHS_TIMELINE[state.timelineIndex];
+      document.getElementById("summary-heading").textContent = `${MONTH_NAMES[month]} ${year} Overview`;
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const digest = [];
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateKey = formatDateKey(year, month, d);
+
+        if (state.filters.CULTURAL && CULTURAL_HOLIDAYS[dateKey]) {
+          digest.push({
+            dateKey,
+            day: d,
+            badge: CULTURAL_HOLIDAYS[dateKey].icon,
+            badgeClass: "bg-red-600 text-white",
+            title: CULTURAL_HOLIDAYS[dateKey].name
+          });
+        }
+
+        (HOLIDAYS_DATA[dateKey] || [])
+          .filter((h) => state.filters[h.country])
+          .forEach((h) => {
+            digest.push({
+              dateKey,
+              day: d,
+              badge: h.country,
+              badgeClass: COUNTRY_STYLES[h.country].pillBg,
+              title: h.name
+            });
+          });
+
+        if (state.filters.BUDDHIST && BUDDHIST_HOLIDAYS[dateKey]?.major) {
+          digest.push({
+            dateKey,
+            day: d,
+            badge: "☸️",
+            badgeClass: "bg-yellow-400 text-slate-950",
+            title: BUDDHIST_HOLIDAYS[dateKey].title
+          });
+        }
+
+        if (state.filters.SOCIAL) {
+          getSocialMediaEvents(dateKey).forEach((s) => {
+            digest.push({
+              dateKey,
+              day: d,
+              badge: "📱",
+              badgeClass: "bg-pink-600 text-white",
+              title: s
+            });
+          });
+        }
+
+        (state.tasks[dateKey] || [])
+          .filter((t) => state.filters[t.calendar])
+          .forEach((t) => {
+            const cal = TASK_CALENDAR_STYLES[t.calendar];
+            digest.push({
+              dateKey,
+              day: d,
+              badge: cal.short,
+              badgeClass: cal.pill,
+              title: t.title
+            });
+          });
+      }
+
+      document.getElementById("summary-count").textContent = `${digest.length} items`;
+      const listEl = document.getElementById("month-summary-list");
+
+      if (digest.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 italic py-3 text-center">No visible highlights for active layers.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = digest
+        .map(
+          (item) => `
+          <button
+            type="button"
+            data-jump-date="${item.dateKey}"
+            class="w-full text-left flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 border border-slate-100 transition cursor-pointer"
+          >
+            <span class="w-11 text-[11px] font-bold text-slate-500 shrink-0">${MONTH_SHORT[month]} ${item.day}</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${item.badgeClass}">${item.badge}</span>
+            <span class="text-xs font-medium text-slate-800 truncate">${escapeHTML(item.title)}</span>
+          </button>
+        `
+        )
+        .join("");
+    }
+
+    function renderAll() {
+      syncFilterCheckboxes();
+      renderCalendarGrid();
+      renderDayInspector();
+      renderMonthSummary();
+    }
+
+    /**
+     * ============================================================================
+     * 11. INTERACTIVE EVENT LISTENERS
+     * ============================================================================
+     */
+    function setTimelineIndex(idx) {
+      if (idx < 0 || idx >= MONTHS_TIMELINE.length) return;
+      state.timelineIndex = idx;
+      const { year, month } = MONTHS_TIMELINE[idx];
+      const [selY, selM] = state.selectedDate.split("-").map(Number);
+      if (selY !== year || selM - 1 !== month) {
+        state.selectedDate = formatDateKey(year, month, 1);
+      }
+      renderAll();
+    }
+
+    function selectDate(dateKey) {
+      state.selectedDate = dateKey;
+      state.timelineIndex = findTimelineIndexForDate(dateKey);
+      renderAll();
+    }
+
+    function toggleHabit(dateKey, habitId) {
+      if (!state.habits[dateKey]) {
+        state.habits[dateKey] = {};
+      }
+      state.habits[dateKey][habitId] = !state.habits[dateKey][habitId];
+      persistState();
+      renderCalendarGrid();
+      if (state.selectedDate === dateKey) {
+        renderDayInspector();
+      }
+    }
+
+    // Navigation & Live Today Jump
+    document.getElementById("prev-month").addEventListener("click", () => setTimelineIndex(state.timelineIndex - 1));
+    document.getElementById("next-month").addEventListener("click", () => setTimelineIndex(state.timelineIndex + 1));
+    document.getElementById("month-year-select").addEventListener("change", (e) => setTimelineIndex(Number(e.target.value)));
+
+    document.getElementById("btn-jump-today").addEventListener("click", () => {
+      const today = getLiveTodayKey();
+      if (today < "2026-11-01" || today > "2028-12-31") {
+        showToast("System date is outside Nov 2026 – Dec 2028");
+        return;
+      }
+      selectDate(today);
+      showToast(`Jumped to Today (${formatHumanDate(today)})`);
+    });
+
+    // Collapsible Layer Bar for maximum screen space
+    document.getElementById("toggle-layer-bar").addEventListener("click", (e) => {
+      const bar = document.getElementById("layer-switches-bar");
+      const hidden = bar.classList.toggle("hidden");
+      e.currentTarget.textContent = hidden ? "Layers ▸" : "Layers ▾";
+    });
+
+    // Client Screen-Record Presets
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const preset = btn.dataset.preset;
+        if (preset === "all") {
+          Object.keys(state.filters).forEach((k) => (state.filters[k] = true));
+          showToast("All calendars & overlays enabled");
+        } else if (preset === "client") {
+          // Turn OFF University (MCU), Freelance, Journal & Personal Habits; Turn ON Work (Hourglass Enterprise) + Social Media + Holidays
+          state.filters.WORK = true;
+          state.filters.SOCIAL = true;
+          state.filters.MM = true;
+          state.filters.TH = true;
+          state.filters.US = true;
+          state.filters.BUDDHIST = true;
+          state.filters.CULTURAL = true;
+          state.filters.MOON = true;
+          state.filters.MCU = false;
+          state.filters.FREELANCE = false;
+          state.filters.JOURNAL = false;
+          state.filters.HABITS = false;
+          showToast("🎥 Client Screen-Record Mode: Work (Hourglass) + Social Media ON, MCU/Personal OFF");
+        } else if (preset === "mcu") {
+          state.filters.MCU = true;
+          state.filters.WORK = false;
+          state.filters.FREELANCE = false;
+          state.filters.SOCIAL = false;
+          state.filters.MM = true;
+          state.filters.TH = true;
+          state.filters.US = false;
+          state.filters.BUDDHIST = true;
+          state.filters.CULTURAL = false;
+          state.filters.MOON = false;
+          state.filters.JOURNAL = true;
+          state.filters.HABITS = true;
+          showToast("🎓 MCU University Focus Mode enabled");
+        }
+        persistState();
+        renderAll();
+      });
+    });
+
+    // Individual Layer Filter Checkboxes
+    Object.keys(state.filters).forEach((key) => {
+      const el = document.getElementById(`filter-${key}`);
+      if (!el) return;
+      el.addEventListener("change", (e) => {
+        state.filters[key] = e.target.checked;
+        persistState();
+        renderAll();
+      });
+    });
+
+    // Calendar Grid Click Delegation (Handles both Habit Mini-Icons and Day Selection)
+    document.getElementById("calendar-grid").addEventListener("click", (e) => {
+      const habitBtn = e.target.closest("[data-habit-id]");
+      if (habitBtn) {
+        e.stopPropagation();
+        toggleHabit(habitBtn.dataset.habitDate, habitBtn.dataset.habitId);
+        return;
+      }
+
+      const cell = e.target.closest("[data-date]");
+      if (cell) {
+        selectDate(cell.dataset.date);
+      }
+    });
+
+    // Inspector Habit Toggle Buttons
+    document.getElementById("inspector-habits-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-inspector-habit]");
+      if (!btn) return;
+      toggleHabit(state.selectedDate, btn.dataset.inspectorHabit);
+    });
+
+    // Add Journal Entry
+    document.getElementById("journal-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const textEl = document.getElementById("journal-text");
+      const statusEl = document.getElementById("journal-status");
+      const text = textEl.value.trim();
+      if (!text) return;
+
+      const dateKey = state.selectedDate;
+      if (!state.journals[dateKey]) state.journals[dateKey] = [];
+      state.journals[dateKey].push({
+        id: "j-" + Date.now().toString(36),
+        text,
+        status: statusEl.value
+      });
+
+      textEl.value = "";
+      persistState();
+      renderAll();
+      showToast("Journal note saved");
+    });
+
+    // Overwrite Journal Color Status (Blue Plan -> Black Made It / Green Didn't Happen) or Delete
+    document.getElementById("selected-journal-list").addEventListener("click", (e) => {
+      const statusBtn = e.target.closest("[data-journal-status-id]");
+      if (statusBtn) {
+        const id = statusBtn.dataset.journalStatusId;
+        const newStatus = statusBtn.dataset.newStatus;
+        const list = state.journals[state.selectedDate] || [];
+        const target = list.find((item) => item.id === id);
+        if (target) {
+          target.status = newStatus;
+          persistState();
+          renderAll();
+          const label = JOURNAL_STATUS_STYLES[newStatus]?.label || newStatus;
+          showToast(`Journal updated → ${label}`);
+        }
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-del-journal]");
+      if (delBtn) {
+        const id = delBtn.dataset.delJournal;
+        state.journals[state.selectedDate] = (state.journals[state.selectedDate] || []).filter(
+          (item) => item.id !== id
+        );
+        persistState();
+        renderAll();
+        showToast("Journal entry removed");
+      }
+    });
+
+    // Add Multi-Calendar Task (Work: Hourglass Enterprise, University: MCU, Freelance)
+    document.getElementById("task-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const calEl = document.getElementById("task-calendar");
+      const timeEl = document.getElementById("task-time");
+      const titleEl = document.getElementById("task-title");
+
+      const title = titleEl.value.trim();
+      if (!title) return;
+
+      const dateKey = state.selectedDate;
+      if (!state.tasks[dateKey]) state.tasks[dateKey] = [];
+      state.tasks[dateKey].push({
+        id: "t-" + Date.now().toString(36),
+        calendar: calEl.value,
+        time: timeEl.value || "",
+        title
+      });
+
+      titleEl.value = "";
+      timeEl.value = "";
+      persistState();
+      renderAll();
+      showToast(`Added to ${TASK_CALENDAR_STYLES[calEl.value].short}`);
+    });
+
+    // Delete Multi-Calendar Task
+    document.getElementById("selected-tasks-list").addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-del-task]");
+      if (!delBtn) return;
+      const id = delBtn.dataset.delTask;
+      state.tasks[state.selectedDate] = (state.tasks[state.selectedDate] || []).filter(
+        (t) => t.id !== id
+      );
+      persistState();
+      renderAll();
+      showToast("Task deleted");
+    });
+
+    // Summary Jump Click
+    document.getElementById("month-summary-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-jump-date]");
+      if (btn) selectDate(btn.dataset.jumpDate);
+    });
+
+    // Export JSON Backup
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const blob = new Blob(
+        [
+          JSON.stringify(
+            {
+              exportedAt: new Date().toISOString(),
+              filters: state.filters,
+              tasks: state.tasks,
+              journals: state.journals,
+              habits: state.habits
+            },
+            null,
+            2
+          )
+        ],
+        { type: "application/json" }
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `creator-life-calendar-2026-2028-${getLiveTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup exported as JSON");
+    });
+
+    // Import JSON Backup
+    document.getElementById("input-import-json").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (imported.tasks) state.tasks = imported.tasks;
+          if (imported.journals) state.journals = imported.journals;
+          if (imported.habits) state.habits = imported.habits;
+          if (imported.filters) state.filters = { ...state.filters, ...imported.filters };
+          persistState();
+          renderAll();
+          showToast("Backup restored successfully");
+        } catch {
+          showToast("Invalid JSON backup file");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // Keyboard Left/Right Month Navigation
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (e.key === "ArrowLeft") setTimelineIndex(state.timelineIndex - 1);
+      if (e.key === "ArrowRight") setTimelineIndex(state.timelineIndex + 1);
+    });
+
+    // Initialize Application
+    populateMonthYearDropdown();
+    updateLiveClock();
+    setInterval(updateLiveClock, 15000);
+    renderAll();
+  </script>
+</body>
+</html>
